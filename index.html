@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhanuka &amp; Dilukshi — Wedding Invitation</title>
+
+  <!-- WhatsApp Link Preview -->
+  <meta property="og:title" content="Wedding Invitation | Dhanuka & Dilukshi" />
+  <meta property="og:description" content="Tap to open your personal wedding invitation." />
+  <meta property="og:url" content="https://dhanukaanddilukshiforever.online" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #f9f6f0;
+      color: #2c2c2c;
+    }
+
+    /* PAGE 1: DIGITAL ENVELOPE */
+    .envelope-section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #e8dfd1 0%, #d5c7b2 100%);
+    }
+    .envelope-card {
+      background: #fffdf9;
+      width: 100%;
+      max-width: 440px;
+      padding: 50px 28px;
+      text-align: center;
+      border: 2px solid #c5a880;
+      border-radius: 10px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+    .envelope-label {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8c7355;
+      margin-bottom: 14px;
+    }
+    .envelope-guest {
+      font-size: 1.65rem;
+      color: #1f1f1f;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+    .open-btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: #8c7355;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 5px;
+    }
+
+    /* PAGE 2: INVITATION DETAILS */
+    .invitation-section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    .invitation-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      padding: 48px 30px;
+      text-align: center;
+      border: 1px solid #e0d6c5;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+    .salutation {
+      font-size: 1.1rem;
+      color: #444;
+    }
+    .guest-highlight {
+      display: block;
+      font-size: 1.65rem;
+      color: #8c7355;
+      margin: 10px 0 16px 0;
+    }
+    .seat-badge {
+      display: inline-block;
+      background-color: #f4efe6;
+      color: #5c4934;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 28px;
+      border: 1px solid #dfd3c3;
+    }
+    .couple-names {
+      font-size: 2.1rem;
+      margin: 18px 0;
+      color: #222;
+    }
+    .event-details {
+      line-height: 1.9;
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+    .rsvp-btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border: 1.5px solid #8c7355;
+      color: #8c7355;
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: ENVELOPE -->
+  <section class="envelope-section" id="envelope">
+    <div class="envelope-card">
+      <p class="envelope-label">A Special Invitation For</p>
+      <h1 class="envelope-guest" id="envelope-name">Dear Guest</h1>
+      <a href="#invitation" class="open-btn">Open Invitation</a>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: INVITATION CONTENT -->
+  <section class="invitation-section" id="invitation">
+    <div class="invitation-card">
+      <p class="salutation">
+        Together with their families, we cordially invite
+        <strong class="guest-highlight" id="card-name">Dear Guest</strong>
+      </p>
+
+      <div class="seat-badge">
+        Seats Reserved: <span id="card-seats">1</span>
+      </div>
+
+      <p>to celebrate the wedding of</p>
+      <h2 class="couple-names">Dhanuka &amp; Dilukshi</h2>
+
+      <!-- EDIT HERE: CHANGE DATE, TIME, AND VENUE -->
+      <div class="event-details">
+        <p><strong>Date:</strong> Saturday, 23rd January 2027</p>
+        <p><strong>Time:</strong> 10:00 AM Onwards</p>
+        <p><strong>Venue:</strong> Grand Ballroom, Colombo</p>
+      </div>
+
+      <a id="rsvp-link" href="#" target="_blank" class="rsvp-btn">Confirm Attendance via WhatsApp</a>
+    </div>
+  </section>
+
+  <script>
+    // EDIT HERE: YOUR 60 GUESTS LIST
+    const guestList = {
+      "01": { name: "Mr. & Mrs. Pereira", seats: "2" },
+      "02": { name: "Mr. Silva", seats: "1" },
+      "03": { name: "Mr. & Mrs. Fernando & Family", seats: "4" }
+    };
+
+    // THIS PART AUTOMATICALLY READS THE LINK AND UPDATES THE CARD
+    const params = new URLSearchParams(window.location.search);
+    const guestId = params.get("id");
+    const guest = guestList[guestId] || { name: "Dear Guest", seats: "1" };
+
+    document.getElementById("envelope-name").textContent = guest.name;
+    document.getElementById("card-name").textContent = guest.name;
+    document.getElementById("card-seats").textContent = guest.seats;
+
+    // EDIT HERE: PUT YOUR SIBLING'S WHATSAPP NUMBER (94 + number without the first 0)
+    const whatsappNumber = "94770271181";
+    const message = encodeURIComponent(`Hi! This is ${guest.name}. Confirming attendance for ${guest.seats} seat(s).`);
+    document.getElementById("rsvp-link").href = `https://wa.me/${whatsappNumber}?text=${message}`;
+  </script>
+
+</body>
+</html>
