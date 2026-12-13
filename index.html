@@ -5,26 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dilukshi &amp; Dhanuka — Wedding Invitation</title>
 
-  <!-- Classic Editorial Serif & Clean Sans Fonts -->
+  <!-- Editorial Wedding Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <!-- WhatsApp Link Preview -->
   <meta property="og:title" content="Wedding Invitation | Dilukshi & Dhanuka" />
-  <meta property="og:description" content="Saturday, 23 January 2027 — Tap to open your personal invitation." />
+  <meta property="og:description" content="Saturday, 23 January 2027 — Tap to open your wedding invitation." />
   <meta property="og:url" content="https://dhanukaanddilukshiforever.online" />
   <meta property="og:type" content="website" />
 
   <style>
     :root {
-      --plum-dark: #2a1938;
-      --plum-main: #372349;
-      --plum-light: #472e5c;
-      --plum-highlight: #5c3e75;
-      --paper-white: #f7f8f9;
-      --ink-dark: #2e2c30;
-      --ink-muted: #5a565e;
+      --bg-void: #12071c;
+      --bg-plum: #241136;
+      --plum-dark: #281638;
+      --plum-main: #3b2450;
+      --plum-light: #4e3268;
+      --gold-bright: #f3d999;
+      --gold-mid: #cfa959;
+      --gold-deep: #9c7932;
+      --paper-white: #faf8f4;
+      --ink-dark: #28242c;
+      --ink-muted: #5e5864;
     }
 
     * {
@@ -39,21 +43,58 @@
 
     body {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      background-color: #eceae8;
+      background-color: var(--bg-void);
       color: var(--ink-dark);
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
-    /* Subtle Cotton Paper Grain Overlay */
+    /* =====================================================
+       ANIMATED ROYAL VELVET & GOLD BOKEH BACKGROUND
+       ===================================================== */
+    .royal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(92, 54, 128, 0.42) 0%, rgba(36, 17, 54, 0.85) 48%, #100619 100%);
+      animation: ambientBreathe 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientBreathe {
+      0% { transform: scale(1); opacity: 0.92; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    #bokeh-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Subtle Fine Gold Viewport Border */
+    .viewport-frame {
+      position: fixed;
+      inset: 12px;
+      border: 1px solid rgba(207, 169, 89, 0.24);
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Cotton Paper Texture for Card */
     .paper-grain {
-      background-image: radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 0),
-                        radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 0);
+      background-image:
+        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 0);
       background-size: 18px 18px;
       background-position: 0 0, 9px 9px;
     }
 
     /* =====================================================
-       SCREEN 1: DEEP PLUM ENVELOPE WITH EMBOSSED DD MONOGRAM
+       SCREEN 1: DEEP PLUM ENVELOPE WITH GOLD RIM & EMBOSSED DD
        ===================================================== */
     .envelope-section {
       min-height: 100vh;
@@ -62,36 +103,38 @@
       justify-content: center;
       align-items: center;
       padding: 28px 16px;
-      background: radial-gradient(circle at center, #f4f2f0 0%, #dedbd8 100%);
+      position: relative;
+      z-index: 10;
     }
 
     .guest-banner {
       text-align: center;
       margin-bottom: 24px;
-      transition: opacity 0.4s ease;
     }
 
     .guest-banner-label {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.68rem;
-      letter-spacing: 2.5px;
+      font-weight: 500;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
+      color: var(--gold-mid);
+      margin-bottom: 8px;
     }
 
     .guest-banner-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-weight: 600;
-      color: var(--plum-main);
-      letter-spacing: 1px;
+      color: #fffaf0;
+      letter-spacing: 1.4px;
+      text-shadow: 0 2px 14px rgba(207, 169, 89, 0.35);
     }
 
     .envelope-stage {
       width: 100%;
       max-width: 430px;
-      margin-top: 36px;
+      margin-top: 34px;
       perspective: 1300px;
     }
 
@@ -102,15 +145,25 @@
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      filter: drop-shadow(0 22px 32px rgba(28, 15, 40, 0.28));
+      filter: drop-shadow(0 26px 42px rgba(0, 0, 0, 0.65));
+    }
+
+    /* Subtle Gold Outline Glow around the Envelope */
+    .envelope-gold-rim {
+      position: absolute;
+      inset: -1px;
+      border-radius: 6px;
+      border: 1px solid rgba(207, 169, 89, 0.38);
+      z-index: 7;
+      pointer-events: none;
     }
 
     /* 1. Envelope Back Interior */
     .envelope-back {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, #22132e 0%, #2e1b3d 100%);
-      border-radius: 5px;
+      background: linear-gradient(180deg, #1b0d26 0%, #2b173c 100%);
+      border-radius: 6px;
       z-index: 1;
     }
 
@@ -124,7 +177,7 @@
       background-color: var(--paper-white);
       border-radius: 3px;
       padding: 22px 24px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
       z-index: 3;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
       display: flex;
@@ -153,7 +206,7 @@
 
     .letter-names {
       font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       line-height: 1.35;
       letter-spacing: 1.5px;
       color: var(--ink-dark);
@@ -162,11 +215,14 @@
 
     .letter-for {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.55rem;
+      font-size: 0.56rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--plum-main);
       font-weight: 600;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dotted rgba(156, 121, 50, 0.4);
     }
 
     /* 3. Deep Plum Front Pocket Folds */
@@ -180,36 +236,36 @@
     .flap-left {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #3b264e 0%, #311f42 100%);
+      background: linear-gradient(135deg, #422959 0%, #311d42 100%);
       clip-path: polygon(0 0, 51% 50%, 0 100%);
-      border-radius: 5px 0 0 5px;
+      border-radius: 6px 0 0 6px;
     }
 
     .flap-right {
       position: absolute;
       inset: 0;
-      background: linear-gradient(225deg, #39244b 0%, #2e1c3e 100%);
+      background: linear-gradient(225deg, #3e2654 0%, #2d1a3d 100%);
       clip-path: polygon(100% 0, 49% 50%, 100% 100%);
-      border-radius: 0 5px 5px 0;
+      border-radius: 0 6px 6px 0;
     }
 
     .flap-bottom {
       position: absolute;
       inset: 0;
-      background: linear-gradient(0deg, #372349 0%, #412b54 100%);
+      background: linear-gradient(0deg, #351f47 0%, #482e5e 100%);
       clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-      border-radius: 0 0 5px 5px;
-      filter: drop-shadow(0 -3px 6px rgba(15, 7, 22, 0.35));
+      border-radius: 0 0 6px 6px;
+      filter: drop-shadow(0 -4px 8px rgba(10, 4, 16, 0.55));
     }
 
-    /* 4. Blind-Debossed Split "DD" Monogram on Front Pocket */
+    /* 4. Embossed Split "DD" Monogram with Warm Gold-Plum Sheen */
     .embossed-monogram {
       position: absolute;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      width: 195px;
-      height: 108px;
+      width: 200px;
+      height: 112px;
       z-index: 5;
       pointer-events: none;
       display: flex;
@@ -226,48 +282,48 @@
       transform-style: preserve-3d;
       transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
       pointer-events: none;
-      filter: drop-shadow(0 6px 10px rgba(15, 7, 22, 0.4));
+      filter: drop-shadow(0 8px 14px rgba(8, 3, 14, 0.6));
     }
 
     .flap-top {
       width: 100%;
       height: 100%;
-      background: linear-gradient(180deg, #432c57 0%, #352147 100%);
+      background: linear-gradient(180deg, #4f3466 0%, #37224a 100%);
       clip-path: polygon(0 0, 100% 0, 50% 54%);
-      border-radius: 5px 5px 0 0;
+      border-radius: 6px 6px 0 0;
     }
 
-    /* Subtle Pulse Hint Button on Envelope */
+    /* Champagne Gold Action Pill */
     .tap-pill {
-      margin-top: 28px;
+      margin-top: 30px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 22px;
-      background-color: var(--plum-main);
-      color: #ffffff;
+      padding: 12px 26px;
+      background: linear-gradient(135deg, #d8b56c 0%, #b58e43 100%);
+      color: #1c0e29;
       border-radius: 30px;
       font-family: 'Montserrat', sans-serif;
       font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 2px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      box-shadow: 0 8px 20px rgba(55, 35, 73, 0.25);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(207, 169, 89, 0.35);
       cursor: pointer;
-      animation: gentlePulse 2.3s infinite ease-in-out;
-      transition: background-color 0.3s ease, transform 0.2s ease;
+      animation: goldPulse 2.3s infinite ease-in-out;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
     .tap-pill:hover {
-      background-color: var(--plum-light);
+      filter: brightness(1.08);
     }
 
-    @keyframes gentlePulse {
+    @keyframes goldPulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+      50% { transform: scale(1.05); }
     }
 
-    /* OPENED ENVELOPE ANIMATION STATES */
+    /* OPENED ENVELOPE STATES */
     .envelope-wrapper.is-open .flap-top-wrap {
       transform: rotateX(180deg);
       z-index: 2;
@@ -275,35 +331,36 @@
     }
 
     .envelope-wrapper.is-open .letter-card {
-      transform: translateY(-128px);
+      transform: translateY(-130px);
     }
 
     /* =====================================================
-       SCREEN 2: FULL PHYSICAL-STYLE INVITATION CARD
+       SCREEN 2: SPOTLIGHTED COTTON-WHITE INVITATION CARD
        ===================================================== */
     .invitation-section {
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 48px 16px;
-      background: linear-gradient(180deg, #e5e3e1 0%, #efedeb 100%);
+      padding: 54px 16px;
+      position: relative;
+      z-index: 10;
     }
 
     .physical-card {
       background-color: var(--paper-white);
       width: 100%;
-      max-width: 520px;
-      padding: 52px 42px 44px 42px;
+      max-width: 525px;
+      padding: 54px 42px 44px 42px;
       box-shadow:
-        0 18px 45px rgba(32, 24, 40, 0.14),
-        0 2px 6px rgba(0, 0, 0, 0.05);
-      border-radius: 2px;
+        0 28px 65px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(207, 169, 89, 0.16);
+      border-radius: 3px;
       position: relative;
       text-align: left;
     }
 
-    /* Top Purple Accent Bar matching envelope */
+    /* Gold Top Bar + Delicate Inner Foil Border */
     .physical-card::before {
       content: "";
       position: absolute;
@@ -311,7 +368,14 @@
       left: 0;
       right: 0;
       height: 5px;
-      background: linear-gradient(90deg, var(--plum-dark), var(--plum-light), var(--plum-dark));
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--gold-deep));
+    }
+
+    .card-foil-border {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(181, 142, 67, 0.35);
+      pointer-events: none;
     }
 
     /* Scripture Header */
@@ -351,10 +415,10 @@
       margin-bottom: 24px;
     }
 
-    /* Couple Names (Stacked Left-Aligned) */
+    /* Couple Names */
     .couple-block {
       font-family: 'Cinzel', serif;
-      font-size: 2.05rem;
+      font-size: 2.08rem;
       font-weight: 400;
       line-height: 1.35;
       letter-spacing: 2px;
@@ -389,7 +453,7 @@
 
     .printed-guest-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 600;
       letter-spacing: 1px;
       color: var(--plum-main);
@@ -402,15 +466,16 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--plum-main);
-      background-color: #efeaf3;
-      padding: 3px 9px;
+      background-color: #f2ecf7;
+      padding: 3px 10px;
       border-radius: 3px;
+      border: 1px solid rgba(181, 142, 67, 0.35);
     }
 
     /* Wedding Date */
     .wedding-date {
       font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 600;
       letter-spacing: 1.4px;
       color: var(--ink-dark);
@@ -433,18 +498,13 @@
       color: var(--plum-main);
       text-decoration: none;
       border-bottom: 1px dotted var(--plum-light);
-      transition: color 0.2s ease;
-    }
-
-    .venue-link:hover {
-      color: var(--plum-highlight);
     }
 
     /* RSVP Footer Line */
     .rsvp-footer {
       margin-top: 28px;
       padding-top: 16px;
-      border-top: 1px solid #e2e0e4;
+      border-top: 1px solid rgba(181, 142, 67, 0.3);
       font-family: 'Montserrat', sans-serif;
       font-size: 0.63rem;
       font-weight: 500;
@@ -459,7 +519,7 @@
       border-bottom: 1px solid #b8b4bd;
     }
 
-    /* Action Buttons Below Card */
+    /* Action Buttons */
     .card-actions {
       margin-top: 26px;
       display: flex;
@@ -471,7 +531,7 @@
       flex: 1 1 100%;
       text-align: center;
       padding: 13px 20px;
-      background-color: var(--plum-main);
+      background: linear-gradient(135deg, var(--plum-main) 0%, var(--plum-dark) 100%);
       color: #ffffff;
       text-decoration: none;
       font-family: 'Montserrat', sans-serif;
@@ -480,18 +540,19 @@
       letter-spacing: 1.6px;
       text-transform: uppercase;
       border-radius: 4px;
-      transition: background-color 0.25s ease;
+      border: 1px solid rgba(207, 169, 89, 0.45);
+      transition: filter 0.25s ease;
     }
 
     .btn-primary-plum:hover {
-      background-color: var(--plum-light);
+      filter: brightness(1.12);
     }
 
     .btn-outline-plum {
       flex: 1 1 45%;
       text-align: center;
       padding: 10px 12px;
-      border: 1px solid #c7bfd0;
+      border: 1px solid rgba(181, 142, 67, 0.5);
       color: var(--plum-main);
       text-decoration: none;
       font-family: 'Montserrat', sans-serif;
@@ -504,12 +565,12 @@
     }
 
     .btn-outline-plum:hover {
-      background-color: #f1edf5;
+      background-color: #f4efe6;
     }
 
     @media (max-width: 480px) {
       .physical-card {
-        padding: 40px 24px 36px 24px;
+        padding: 42px 26px 36px 26px;
       }
       .scripture-quote {
         font-size: 1.12rem;
@@ -523,8 +584,13 @@
 </head>
 <body>
 
+  <!-- Animated Royal Velvet Plum Backdrop + Floating Gold Bokeh Canvas -->
+  <div class="royal-backdrop"></div>
+  <canvas id="bokeh-canvas"></canvas>
+  <div class="viewport-frame"></div>
+
   <!-- =====================================================
-       SCREEN 1: DEEP PLUM ENVELOPE WITH BLIND-EMBOSSED DD
+       SCREEN 1: DEEP PLUM ENVELOPE WITH EMBOSSED DD MONOGRAM
        ===================================================== -->
   <section class="envelope-section" id="envelope">
     <div class="guest-banner">
@@ -534,6 +600,8 @@
 
     <div class="envelope-stage">
       <div class="envelope-wrapper" id="envelope-box" onclick="openEnvelope()">
+        <div class="envelope-gold-rim"></div>
+
         <!-- Back Interior -->
         <div class="envelope-back"></div>
 
@@ -552,39 +620,34 @@
           <div class="flap-bottom"></div>
         </div>
 
-        <!-- Blind-Debossed Split "DD" Monogram (Matches Physical Envelope) -->
+        <!-- Embossed Split "DD" Monogram with Gold-Tinted Highlight -->
         <div class="embossed-monogram" aria-hidden="true">
           <svg viewBox="0 0 260 150" width="100%" height="100%">
             <defs>
-              <!-- Clip Top Half of Split DD -->
               <clipPath id="clip-top">
                 <rect x="0" y="0" width="260" height="63" />
               </clipPath>
-              <!-- Clip Bottom Half of Split DD -->
               <clipPath id="clip-bottom">
                 <rect x="0" y="87" width="260" height="63" />
               </clipPath>
             </defs>
 
-            <!-- Top Half of DD (Shadow + Highlight + Debossed Base) -->
             <g clip-path="url(#clip-top)" font-family="'Cinzel', Georgia, serif" font-size="112" font-weight="600" text-anchor="middle">
-              <text x="129" y="114" fill="#1f112b" letter-spacing="6">DD</text>
-              <text x="131" y="116" fill="#583b70" letter-spacing="6">DD</text>
-              <text x="130" y="115" fill="#321f43" letter-spacing="6">DD</text>
+              <text x="129" y="114" fill="#180b24" letter-spacing="6">DD</text>
+              <text x="131" y="116" fill="#8f7045" opacity="0.65" letter-spacing="6">DD</text>
+              <text x="130" y="115" fill="#351f47" letter-spacing="6">DD</text>
             </g>
 
-            <!-- Center Split Text: DILUKSHI & DHANUKA -->
             <g font-family="'Montserrat', sans-serif" font-size="10.2" font-weight="600" text-anchor="middle">
-              <text x="129.5" y="78.5" fill="#1d0f29" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
-              <text x="130.5" y="79.5" fill="#5e4078" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
-              <text x="130" y="79" fill="#311d42" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
+              <text x="129.5" y="78.5" fill="#170a22" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
+              <text x="130.5" y="79.5" fill="#cfa959" opacity="0.75" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
+              <text x="130" y="79" fill="#37224a" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
             </g>
 
-            <!-- Bottom Half of DD (Shadow + Highlight + Debossed Base) -->
             <g clip-path="url(#clip-bottom)" font-family="'Cinzel', Georgia, serif" font-size="112" font-weight="600" text-anchor="middle">
-              <text x="129" y="114" fill="#1f112b" letter-spacing="6">DD</text>
-              <text x="131" y="116" fill="#583b70" letter-spacing="6">DD</text>
-              <text x="130" y="115" fill="#321f43" letter-spacing="6">DD</text>
+              <text x="129" y="114" fill="#180b24" letter-spacing="6">DD</text>
+              <text x="131" y="116" fill="#8f7045" opacity="0.65" letter-spacing="6">DD</text>
+              <text x="130" y="115" fill="#351f47" letter-spacing="6">DD</text>
             </g>
           </svg>
         </div>
@@ -602,10 +665,12 @@
   </section>
 
   <!-- =====================================================
-       SCREEN 2: FULL COTTON-WHITE INVITATION CARD
+       SCREEN 2: SPOTLIGHTED COTTON-WHITE INVITATION CARD
        ===================================================== -->
   <section class="invitation-section" id="invitation">
     <article class="physical-card paper-grain">
+      <div class="card-foil-border"></div>
+
       <!-- Scripture Quote -->
       <div class="scripture-block">
         <h1 class="scripture-quote">“WALK IN LOVE”</h1>
@@ -662,7 +727,7 @@
         RSVP: MAHINDA - <a href="tel:+94740646300">074 0646300</a> / JAGATH - <a href="tel:+94712399331">071 2399331</a>
       </div>
 
-      <!-- Digital Convenience Buttons (WhatsApp RSVP + Google Maps) -->
+      <!-- Digital Convenience Buttons -->
       <div class="card-actions">
         <a id="whatsapp-rsvp-btn" href="#" target="_blank" class="btn-primary-plum">
           Confirm Attendance via WhatsApp
@@ -687,22 +752,18 @@
       "03": { name: "Mr. & Mrs. Fernando & Family", seats: 4 }
     };
 
-    // READ '?id=' FROM THE LINK
+    // POPULATE GUEST NAME & SEATS
     const params = new URLSearchParams(window.location.search);
     const guestId = params.get("id");
     const guest = guestList[guestId] || { name: "Dear Guest", seats: 1 };
-
-    // FORMAT SEAT LABEL ("1 Seat Reserved" vs "2 Seats Reserved")
     const seatLabel = guest.seats === 1 ? "1 Seat Reserved" : `${guest.seats} Seats Reserved`;
 
-    // INJECT GUEST NAME & SEATS ACROSS ENVELOPE AND INVITATION CARD
     document.getElementById("top-guest-name").textContent = guest.name;
     document.getElementById("card-preview-guest").textContent = `For: ${guest.name}`;
     document.getElementById("card-guest-name").textContent = guest.name;
     document.getElementById("card-seat-badge").textContent = seatLabel;
 
-    // WHATSAPP RSVP LINK (Configured to Mahinda's number from the card: 074 0646300)
-    // Change to "94712399331" if you prefer Jagath's WhatsApp
+    // WHATSAPP RSVP LINK
     const rsvpWhatsappNumber = "94740646300";
     const rsvpMessage = encodeURIComponent(
       `Hello! This is ${guest.name}. We are delighted to confirm our attendance for Dilukshi & Dhanuka's wedding on 23 January 2027 (${seatLabel}).`
@@ -710,7 +771,87 @@
     document.getElementById("whatsapp-rsvp-btn").href =
       `https://wa.me/${rsvpWhatsappNumber}?text=${rsvpMessage}`;
 
+    // =====================================================
+    // FLOATING CHAMPAGNE GOLD BOKEH & STARDUST ANIMATION
+    // =====================================================
+    const canvas = document.getElementById("bokeh-canvas");
+    const ctx = canvas.getContext("2d");
+    let width, height, particles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function createParticle(isBurst = false) {
+      const isOrb = !isBurst && Math.random() > 0.65;
+      return {
+        x: isBurst ? width / 2 + (Math.random() - 0.5) * 220 : Math.random() * width,
+        y: isBurst ? height * 0.48 + (Math.random() - 0.5) * 120 : Math.random() * height,
+        r: isOrb ? Math.random() * 14 + 6 : Math.random() * 2.4 + 0.8,
+        vx: (Math.random() - 0.5) * (isBurst ? 2.6 : 0.35),
+        vy: isBurst ? -(Math.random() * 2.4 + 0.8) : -(Math.random() * 0.45 + 0.15),
+        alpha: isOrb ? Math.random() * 0.14 + 0.04 : Math.random() * 0.7 + 0.25,
+        twinkleSpeed: Math.random() * 0.025 + 0.008,
+        phase: Math.random() * Math.PI * 2,
+        isOrb,
+        isBurst,
+        life: 1
+      };
+    }
+
+    for (let i = 0; i < 48; i++) {
+      particles.push(createParticle(false));
+    }
+
+    function animateBokeh() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.phase += p.twinkleSpeed;
+
+        if (p.isBurst) {
+          p.life -= 0.014;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+        } else {
+          if (p.y < -30) { p.y = height + 20; p.x = Math.random() * width; }
+          if (p.x < -30) p.x = width + 20;
+          if (p.x > width + 30) p.x = -20;
+        }
+
+        const currentAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.phase)) * p.life;
+
+        if (p.isOrb) {
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          grad.addColorStop(0, `rgba(243, 217, 153, ${currentAlpha})`);
+          grad.addColorStop(1, "rgba(207, 169, 89, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(248, 228, 176, ${currentAlpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(animateBokeh);
+    }
+    animateBokeh();
+
+    // =====================================================
     // INTERACTIVE ENVELOPE OPENING SEQUENCE
+    // =====================================================
     let isOpened = false;
     function openEnvelope() {
       const envelopeBox = document.getElementById("envelope-box");
@@ -721,6 +862,11 @@
         envelopeBox.classList.add("is-open");
         tapHint.textContent = "Opening Invitation...";
         tapHint.style.animation = "none";
+
+        // Trigger a gentle burst of golden sparkles when the envelope opens
+        for (let i = 0; i < 28; i++) {
+          particles.push(createParticle(true));
+        }
 
         setTimeout(() => {
           document.getElementById("invitation").scrollIntoView({ behavior: "smooth" });
