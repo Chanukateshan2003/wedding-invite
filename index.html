@@ -3,187 +3,733 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dhanuka &amp; Dilukshi — Wedding Invitation</title>
+  <title>Dilukshi &amp; Dhanuka — Wedding Invitation</title>
+
+  <!-- Classic Editorial Serif & Clean Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- WhatsApp Link Preview -->
-  <meta property="og:title" content="Wedding Invitation | Dhanuka & Dilukshi" />
-  <meta property="og:description" content="Tap to open your personal wedding invitation." />
+  <meta property="og:title" content="Wedding Invitation | Dilukshi & Dhanuka" />
+  <meta property="og:description" content="Saturday, 23 January 2027 — Tap to open your personal invitation." />
   <meta property="og:url" content="https://dhanukaanddilukshiforever.online" />
   <meta property="og:type" content="website" />
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Georgia', serif;
-      background-color: #f9f6f0;
-      color: #2c2c2c;
+    :root {
+      --plum-dark: #2a1938;
+      --plum-main: #372349;
+      --plum-light: #472e5c;
+      --plum-highlight: #5c3e75;
+      --paper-white: #f7f8f9;
+      --ink-dark: #2e2c30;
+      --ink-muted: #5a565e;
     }
 
-    /* PAGE 1: DIGITAL ENVELOPE */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: #eceae8;
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+
+    /* Subtle Cotton Paper Grain Overlay */
+    .paper-grain {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 0),
+                        radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+    }
+
+    /* =====================================================
+       SCREEN 1: DEEP PLUM ENVELOPE WITH EMBOSSED DD MONOGRAM
+       ===================================================== */
     .envelope-section {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #e8dfd1 0%, #d5c7b2 100%);
-    }
-    .envelope-card {
-      background: #fffdf9;
-      width: 100%;
-      max-width: 440px;
-      padding: 50px 28px;
-      text-align: center;
-      border: 2px solid #c5a880;
-      border-radius: 10px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
-    }
-    .envelope-label {
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #8c7355;
-      margin-bottom: 14px;
-    }
-    .envelope-guest {
-      font-size: 1.65rem;
-      color: #1f1f1f;
-      margin-bottom: 30px;
-      font-weight: bold;
-    }
-    .open-btn {
-      display: inline-block;
-      padding: 14px 32px;
-      background-color: #8c7355;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.95rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      border-radius: 5px;
+      padding: 28px 16px;
+      background: radial-gradient(circle at center, #f4f2f0 0%, #dedbd8 100%);
     }
 
-    /* PAGE 2: INVITATION DETAILS */
+    .guest-banner {
+      text-align: center;
+      margin-bottom: 24px;
+      transition: opacity 0.4s ease;
+    }
+
+    .guest-banner-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .guest-banner-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--plum-main);
+      letter-spacing: 1px;
+    }
+
+    .envelope-stage {
+      width: 100%;
+      max-width: 430px;
+      margin-top: 36px;
+      perspective: 1300px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 22px 32px rgba(28, 15, 40, 0.28));
+    }
+
+    /* 1. Envelope Back Interior */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #22132e 0%, #2e1b3d 100%);
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    /* 2. Cotton White Card Tucked Inside */
+    .letter-card {
+      position: absolute;
+      left: 5%;
+      bottom: 10px;
+      width: 90%;
+      height: 88%;
+      background-color: var(--paper-white);
+      border-radius: 3px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      z-index: 3;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .letter-quote {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 3.5px;
+      color: var(--ink-dark);
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .letter-verse {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 1.5px;
+      color: var(--ink-muted);
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .letter-names {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      line-height: 1.35;
+      letter-spacing: 1.5px;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .letter-for {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--plum-main);
+      font-weight: 600;
+    }
+
+    /* 3. Deep Plum Front Pocket Folds */
+    .pocket-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .flap-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #3b264e 0%, #311f42 100%);
+      clip-path: polygon(0 0, 51% 50%, 0 100%);
+      border-radius: 5px 0 0 5px;
+    }
+
+    .flap-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #39244b 0%, #2e1c3e 100%);
+      clip-path: polygon(100% 0, 49% 50%, 100% 100%);
+      border-radius: 0 5px 5px 0;
+    }
+
+    .flap-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #372349 0%, #412b54 100%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      border-radius: 0 0 5px 5px;
+      filter: drop-shadow(0 -3px 6px rgba(15, 7, 22, 0.35));
+    }
+
+    /* 4. Blind-Debossed Split "DD" Monogram on Front Pocket */
+    .embossed-monogram {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 195px;
+      height: 108px;
+      z-index: 5;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 5. Top Folding Plum Flap */
+    .flap-top-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(15, 7, 22, 0.4));
+    }
+
+    .flap-top {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #432c57 0%, #352147 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 54%);
+      border-radius: 5px 5px 0 0;
+    }
+
+    /* Subtle Pulse Hint Button on Envelope */
+    .tap-pill {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background-color: var(--plum-main);
+      color: #ffffff;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(55, 35, 73, 0.25);
+      cursor: pointer;
+      animation: gentlePulse 2.3s infinite ease-in-out;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .tap-pill:hover {
+      background-color: var(--plum-light);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* OPENED ENVELOPE ANIMATION STATES */
+    .envelope-wrapper.is-open .flap-top-wrap {
+      transform: rotateX(180deg);
+      z-index: 2;
+      filter: none;
+    }
+
+    .envelope-wrapper.is-open .letter-card {
+      transform: translateY(-128px);
+    }
+
+    /* =====================================================
+       SCREEN 2: FULL PHYSICAL-STYLE INVITATION CARD
+       ===================================================== */
     .invitation-section {
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 40px 20px;
+      padding: 48px 16px;
+      background: linear-gradient(180deg, #e5e3e1 0%, #efedeb 100%);
     }
-    .invitation-card {
-      background: #ffffff;
+
+    .physical-card {
+      background-color: var(--paper-white);
       width: 100%;
-      max-width: 540px;
-      padding: 48px 30px;
+      max-width: 520px;
+      padding: 52px 42px 44px 42px;
+      box-shadow:
+        0 18px 45px rgba(32, 24, 40, 0.14),
+        0 2px 6px rgba(0, 0, 0, 0.05);
+      border-radius: 2px;
+      position: relative;
+      text-align: left;
+    }
+
+    /* Top Purple Accent Bar matching envelope */
+    .physical-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--plum-dark), var(--plum-light), var(--plum-dark));
+    }
+
+    /* Scripture Header */
+    .scripture-block {
+      margin-bottom: 34px;
+    }
+
+    .scripture-quote {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: 5px;
+      color: var(--ink-dark);
       text-align: center;
-      border: 1px solid #e0d6c5;
-      border-radius: 8px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      margin-bottom: 6px;
     }
-    .salutation {
-      font-size: 1.1rem;
-      color: #444;
+
+    .scripture-ref {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      color: var(--ink-muted);
+      text-align: right;
+      padding-right: 8px;
     }
-    .guest-highlight {
-      display: block;
-      font-size: 1.65rem;
-      color: #8c7355;
-      margin: 10px 0 16px 0;
+
+    /* Parents Line */
+    .parents-block {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 500;
+      line-height: 1.85;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 24px;
     }
-    .seat-badge {
-      display: inline-block;
-      background-color: #f4efe6;
-      color: #5c4934;
-      padding: 6px 18px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      font-weight: bold;
+
+    /* Couple Names (Stacked Left-Aligned) */
+    .couple-block {
+      font-family: 'Cinzel', serif;
+      font-size: 2.05rem;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: 2px;
+      color: var(--ink-dark);
+      margin-bottom: 26px;
+    }
+
+    /* Guest Dotted Line Section */
+    .presence-block {
       margin-bottom: 28px;
-      border: 1px solid #dfd3c3;
     }
-    .couple-names {
-      font-size: 2.1rem;
-      margin: 18px 0;
-      color: #222;
+
+    .small-caps-line {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--ink-dark);
     }
-    .event-details {
-      line-height: 1.9;
-      font-size: 1rem;
-      margin-bottom: 30px;
+
+    .dotted-guest-slot {
+      margin: 14px 0 12px 0;
+      padding-bottom: 5px;
+      border-bottom: 1.5px dotted #78747c;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .rsvp-btn {
-      display: inline-block;
-      padding: 12px 26px;
-      border: 1.5px solid #8c7355;
-      color: #8c7355;
-      text-decoration: none;
-      font-size: 0.9rem;
+
+    .printed-guest-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--plum-main);
+    }
+
+    .printed-seat-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
       letter-spacing: 1px;
       text-transform: uppercase;
-      border-radius: 5px;
+      color: var(--plum-main);
+      background-color: #efeaf3;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+
+    /* Wedding Date */
+    .wedding-date {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      color: var(--ink-dark);
+      margin-bottom: 22px;
+    }
+
+    /* Ceremony & Reception Schedule */
+    .schedule-block {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 500;
+      line-height: 1.85;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 20px;
+    }
+
+    .venue-link {
+      color: var(--plum-main);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--plum-light);
+      transition: color 0.2s ease;
+    }
+
+    .venue-link:hover {
+      color: var(--plum-highlight);
+    }
+
+    /* RSVP Footer Line */
+    .rsvp-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e0e4;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.63rem;
+      font-weight: 500;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+    }
+
+    .rsvp-footer a {
+      color: var(--ink-dark);
+      text-decoration: none;
+      border-bottom: 1px solid #b8b4bd;
+    }
+
+    /* Action Buttons Below Card */
+    .card-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary-plum {
+      flex: 1 1 100%;
+      text-align: center;
+      padding: 13px 20px;
+      background-color: var(--plum-main);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: background-color 0.25s ease;
+    }
+
+    .btn-primary-plum:hover {
+      background-color: var(--plum-light);
+    }
+
+    .btn-outline-plum {
+      flex: 1 1 45%;
+      text-align: center;
+      padding: 10px 12px;
+      border: 1px solid #c7bfd0;
+      color: var(--plum-main);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-outline-plum:hover {
+      background-color: #f1edf5;
+    }
+
+    @media (max-width: 480px) {
+      .physical-card {
+        padding: 40px 24px 36px 24px;
+      }
+      .scripture-quote {
+        font-size: 1.12rem;
+        letter-spacing: 3.5px;
+      }
+      .couple-block {
+        font-size: 1.75rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- SCREEN 1: ENVELOPE -->
+  <!-- =====================================================
+       SCREEN 1: DEEP PLUM ENVELOPE WITH BLIND-EMBOSSED DD
+       ===================================================== -->
   <section class="envelope-section" id="envelope">
-    <div class="envelope-card">
-      <p class="envelope-label">A Special Invitation For</p>
-      <h1 class="envelope-guest" id="envelope-name">Dear Guest</h1>
-      <a href="#invitation" class="open-btn">Open Invitation</a>
+    <div class="guest-banner">
+      <p class="guest-banner-label">Personal Wedding Invitation For</p>
+      <p class="guest-banner-name" id="top-guest-name">Dear Guest</p>
+    </div>
+
+    <div class="envelope-stage">
+      <div class="envelope-wrapper" id="envelope-box" onclick="openEnvelope()">
+        <!-- Back Interior -->
+        <div class="envelope-back"></div>
+
+        <!-- Personalized Cotton Card Inside -->
+        <div class="letter-card paper-grain">
+          <p class="letter-quote">“WALK IN LOVE”</p>
+          <p class="letter-verse">EPHESIANS 5:2</p>
+          <p class="letter-names">DILUKSHI<br />&amp; DHANUKA</p>
+          <p class="letter-for" id="card-preview-guest">For: Dear Guest</p>
+        </div>
+
+        <!-- Front Deep Plum Pocket -->
+        <div class="pocket-layer">
+          <div class="flap-left"></div>
+          <div class="flap-right"></div>
+          <div class="flap-bottom"></div>
+        </div>
+
+        <!-- Blind-Debossed Split "DD" Monogram (Matches Physical Envelope) -->
+        <div class="embossed-monogram" aria-hidden="true">
+          <svg viewBox="0 0 260 150" width="100%" height="100%">
+            <defs>
+              <!-- Clip Top Half of Split DD -->
+              <clipPath id="clip-top">
+                <rect x="0" y="0" width="260" height="63" />
+              </clipPath>
+              <!-- Clip Bottom Half of Split DD -->
+              <clipPath id="clip-bottom">
+                <rect x="0" y="87" width="260" height="63" />
+              </clipPath>
+            </defs>
+
+            <!-- Top Half of DD (Shadow + Highlight + Debossed Base) -->
+            <g clip-path="url(#clip-top)" font-family="'Cinzel', Georgia, serif" font-size="112" font-weight="600" text-anchor="middle">
+              <text x="129" y="114" fill="#1f112b" letter-spacing="6">DD</text>
+              <text x="131" y="116" fill="#583b70" letter-spacing="6">DD</text>
+              <text x="130" y="115" fill="#321f43" letter-spacing="6">DD</text>
+            </g>
+
+            <!-- Center Split Text: DILUKSHI & DHANUKA -->
+            <g font-family="'Montserrat', sans-serif" font-size="10.2" font-weight="600" text-anchor="middle">
+              <text x="129.5" y="78.5" fill="#1d0f29" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
+              <text x="130.5" y="79.5" fill="#5e4078" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
+              <text x="130" y="79" fill="#311d42" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
+            </g>
+
+            <!-- Bottom Half of DD (Shadow + Highlight + Debossed Base) -->
+            <g clip-path="url(#clip-bottom)" font-family="'Cinzel', Georgia, serif" font-size="112" font-weight="600" text-anchor="middle">
+              <text x="129" y="114" fill="#1f112b" letter-spacing="6">DD</text>
+              <text x="131" y="116" fill="#583b70" letter-spacing="6">DD</text>
+              <text x="130" y="115" fill="#321f43" letter-spacing="6">DD</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Top Folding Envelope Flap -->
+        <div class="flap-top-wrap">
+          <div class="flap-top"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tap-pill" id="tap-hint" onclick="openEnvelope()">
+      Tap Envelope to Open
     </div>
   </section>
 
-  <!-- SCREEN 2: INVITATION CONTENT -->
+  <!-- =====================================================
+       SCREEN 2: FULL COTTON-WHITE INVITATION CARD
+       ===================================================== -->
   <section class="invitation-section" id="invitation">
-    <div class="invitation-card">
-      <p class="salutation">
-        Together with their families, we cordially invite
-        <strong class="guest-highlight" id="card-name">Dear Guest</strong>
-      </p>
-
-      <div class="seat-badge">
-        Seats Reserved: <span id="card-seats">1</span>
+    <article class="physical-card paper-grain">
+      <!-- Scripture Quote -->
+      <div class="scripture-block">
+        <h1 class="scripture-quote">“WALK IN LOVE”</h1>
+        <p class="scripture-ref">EPHESIANS 5:2</p>
       </div>
 
-      <p>to celebrate the wedding of</p>
-      <h2 class="couple-names">Dhanuka &amp; Dilukshi</h2>
-
-      <!-- EDIT HERE: CHANGE DATE, TIME, AND VENUE -->
-      <div class="event-details">
-        <p><strong>Date:</strong> Saturday, 23rd January 2027</p>
-        <p><strong>Time:</strong> 10:00 AM Onwards</p>
-        <p><strong>Venue:</strong> Grand Ballroom, Colombo</p>
+      <!-- Parents -->
+      <div class="parents-block">
+        TOGETHER WITH THEIR PARENTS<br />
+        MR. &amp; MRS. MAHINDA &nbsp;AND&nbsp; MR. &amp; MRS. JAGATH
       </div>
 
-      <a id="rsvp-link" href="#" target="_blank" class="rsvp-btn">Confirm Attendance via WhatsApp</a>
-    </div>
+      <!-- Couple Names -->
+      <h2 class="couple-block">
+        DILUKSHI<br />
+        &amp; DHANUKA
+      </h2>
+
+      <!-- Personalized Guest Name on the Dotted Line -->
+      <div class="presence-block">
+        <p class="small-caps-line">WOULD BE HONOURED BY THE PRESENCE OF</p>
+
+        <div class="dotted-guest-slot">
+          <span class="printed-guest-name" id="card-guest-name">Dear Guest</span>
+          <span class="printed-seat-tag" id="card-seat-badge">1 Seat Reserved</span>
+        </div>
+
+        <p class="small-caps-line">AT THE CELEBRATION OF THEIR MARRIAGE</p>
+      </div>
+
+      <!-- Wedding Date -->
+      <p class="wedding-date">ON SATURDAY, 23 JANUARY 2027</p>
+
+      <!-- Holy Matrimony -->
+      <div class="schedule-block">
+        HOLY MATRIMONY AT 3:30 PM<br />
+        <a href="https://maps.google.com/?q=St.+Joseph's+Church+Malwatta+Negombo" target="_blank" class="venue-link">
+          ST. JOSEPH'S CHURCH, MALWATTA, NEGOMBO
+        </a>
+      </div>
+
+      <!-- Reception -->
+      <div class="schedule-block">
+        RECEPTION TO FOLLOW<br />
+        FROM 7:00 PM ONWARDS<br />
+        GRAND BALLROOM<br />
+        <a href="https://maps.google.com/?q=Suriya+Resort+Waikkal+Negombo" target="_blank" class="venue-link">
+          SURIYA RESORT, WAIKKAL, NEGOMBO
+        </a>
+      </div>
+
+      <!-- Physical Card RSVP Line -->
+      <div class="rsvp-footer">
+        RSVP: MAHINDA - <a href="tel:+94740646300">074 0646300</a> / JAGATH - <a href="tel:+94712399331">071 2399331</a>
+      </div>
+
+      <!-- Digital Convenience Buttons (WhatsApp RSVP + Google Maps) -->
+      <div class="card-actions">
+        <a id="whatsapp-rsvp-btn" href="#" target="_blank" class="btn-primary-plum">
+          Confirm Attendance via WhatsApp
+        </a>
+        <a href="https://maps.google.com/?q=St.+Joseph's+Church+Malwatta+Negombo" target="_blank" class="btn-outline-plum">
+          Church Map
+        </a>
+        <a href="https://maps.google.com/?q=Suriya+Resort+Waikkal+Negombo" target="_blank" class="btn-outline-plum">
+          Reception Map
+        </a>
+      </div>
+    </article>
   </section>
 
   <script>
+    // =====================================================
     // EDIT HERE: YOUR 60 GUESTS LIST
+    // =====================================================
     const guestList = {
-      "01": { name: "Mr. & Mrs. Pereira", seats: "2" },
-      "02": { name: "Mr. Silva", seats: "1" },
-      "03": { name: "Mr. & Mrs. Fernando & Family", seats: "4" }
+      "01": { name: "Mr. & Mrs. Pereira", seats: 2 },
+      "02": { name: "Mr. Silva", seats: 1 },
+      "03": { name: "Mr. & Mrs. Fernando & Family", seats: 4 }
     };
 
-    // THIS PART AUTOMATICALLY READS THE LINK AND UPDATES THE CARD
+    // READ '?id=' FROM THE LINK
     const params = new URLSearchParams(window.location.search);
     const guestId = params.get("id");
-    const guest = guestList[guestId] || { name: "Dear Guest", seats: "1" };
+    const guest = guestList[guestId] || { name: "Dear Guest", seats: 1 };
 
-    document.getElementById("envelope-name").textContent = guest.name;
-    document.getElementById("card-name").textContent = guest.name;
-    document.getElementById("card-seats").textContent = guest.seats;
+    // FORMAT SEAT LABEL ("1 Seat Reserved" vs "2 Seats Reserved")
+    const seatLabel = guest.seats === 1 ? "1 Seat Reserved" : `${guest.seats} Seats Reserved`;
 
-    // EDIT HERE: PUT YOUR SIBLING'S WHATSAPP NUMBER (94 + number without the first 0)
-    const whatsappNumber = "94770271181";
-    const message = encodeURIComponent(`Hi! This is ${guest.name}. Confirming attendance for ${guest.seats} seat(s).`);
-    document.getElementById("rsvp-link").href = `https://wa.me/${whatsappNumber}?text=${message}`;
+    // INJECT GUEST NAME & SEATS ACROSS ENVELOPE AND INVITATION CARD
+    document.getElementById("top-guest-name").textContent = guest.name;
+    document.getElementById("card-preview-guest").textContent = `For: ${guest.name}`;
+    document.getElementById("card-guest-name").textContent = guest.name;
+    document.getElementById("card-seat-badge").textContent = seatLabel;
+
+    // WHATSAPP RSVP LINK (Configured to Mahinda's number from the card: 074 0646300)
+    // Change to "94712399331" if you prefer Jagath's WhatsApp
+    const rsvpWhatsappNumber = "94740646300";
+    const rsvpMessage = encodeURIComponent(
+      `Hello! This is ${guest.name}. We are delighted to confirm our attendance for Dilukshi & Dhanuka's wedding on 23 January 2027 (${seatLabel}).`
+    );
+    document.getElementById("whatsapp-rsvp-btn").href =
+      `https://wa.me/${rsvpWhatsappNumber}?text=${rsvpMessage}`;
+
+    // INTERACTIVE ENVELOPE OPENING SEQUENCE
+    let isOpened = false;
+    function openEnvelope() {
+      const envelopeBox = document.getElementById("envelope-box");
+      const tapHint = document.getElementById("tap-hint");
+
+      if (!isOpened) {
+        isOpened = true;
+        envelopeBox.classList.add("is-open");
+        tapHint.textContent = "Opening Invitation...";
+        tapHint.style.animation = "none";
+
+        setTimeout(() => {
+          document.getElementById("invitation").scrollIntoView({ behavior: "smooth" });
+          tapHint.textContent = "View Invitation Below";
+        }, 1450);
+      } else {
+        document.getElementById("invitation").scrollIntoView({ behavior: "smooth" });
+      }
+    }
   </script>
 
 </body>
