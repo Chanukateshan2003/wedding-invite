@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dilukshi &amp; Dhanuka — Wedding Invitation</title>
 
-  <!-- Wedding Fonts: Great Vibes (Welcome Script), Cinzel & Cormorant (Card), Montserrat (Labels) -->
+  <!-- Wedding Fonts: Cormorant Garamond, Playfair Display, Montserrat, Great Vibes (Welcome Heading), Cinzel (DD Monogram Only) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- WhatsApp Link Preview -->
   <meta property="og:title" content="Wedding Invitation | Dilukshi & Dhanuka" />
@@ -21,12 +21,10 @@
       --plum-dark: #2c193d;
       --plum-main: #3b2450;
       --plum-light: #52356d;
-      --lavender-deep: #d7c7ea;
-      --lavender-mid: #e6dcf3;
-      --lavender-soft: #f2ecf9;
-      --paper-white: #fdfcfe;
-      --ink-dark: #2a262e;
-      --ink-muted: #5f5866;
+      --lavender-mid: #e8dff2;
+      --paper-white: #fffdfe;
+      --ink-dark: #2b2530;
+      --ink-muted: #665d6e;
     }
 
     * {
@@ -40,7 +38,7 @@
     }
 
     body {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Montserrat', sans-serif;
       background-color: var(--lavender-mid);
       color: var(--ink-dark);
       overflow-x: hidden;
@@ -48,7 +46,7 @@
     }
 
     /* =====================================================
-       ENHANCED SOFT LAVENDER ANIMATED BACKGROUND
+       WARM, SOFT FADED LAVENDER-PEARL BACKDROP
        ===================================================== */
     .lavender-backdrop {
       position: fixed;
@@ -56,9 +54,9 @@
       z-index: 0;
       overflow: hidden;
       background:
-        radial-gradient(circle at 18% 20%, rgba(169, 134, 212, 0.34) 0%, transparent 48%),
-        radial-gradient(circle at 82% 76%, rgba(154, 118, 198, 0.32) 0%, transparent 50%),
-        radial-gradient(circle at 50% 45%, #faf7fd 0%, #ede3f7 52%, #dfd1f0 100%);
+        radial-gradient(circle at 18% 22%, rgba(214, 186, 224, 0.34) 0%, transparent 50%),
+        radial-gradient(circle at 82% 76%, rgba(190, 158, 214, 0.30) 0%, transparent 52%),
+        radial-gradient(circle at 50% 42%, #fdfbfd 0%, #f1eaf6 55%, #e5daee 100%);
     }
 
     .lavender-backdrop::before,
@@ -66,37 +64,37 @@
       content: "";
       position: absolute;
       border-radius: 50%;
-      filter: blur(55px);
-      opacity: 0.55;
+      filter: blur(65px);
+      opacity: 0.5;
       will-change: transform;
     }
 
     .lavender-backdrop::before {
-      width: min(72vw, 460px);
-      height: min(72vw, 460px);
+      width: min(72vw, 480px);
+      height: min(72vw, 480px);
       top: -12%;
       left: -14%;
-      background: radial-gradient(circle, rgba(160, 122, 206, 0.45) 0%, rgba(160, 122, 206, 0) 70%);
-      animation: driftGlowOne 14s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(226, 200, 218, 0.55) 0%, rgba(226, 200, 218, 0) 70%);
+      animation: driftGlowOne 15s ease-in-out infinite alternate;
     }
 
     .lavender-backdrop::after {
-      width: min(78vw, 520px);
-      height: min(78vw, 520px);
+      width: min(78vw, 540px);
+      height: min(78vw, 540px);
       bottom: -14%;
       right: -16%;
-      background: radial-gradient(circle, rgba(124, 82, 168, 0.38) 0%, rgba(124, 82, 168, 0) 70%);
-      animation: driftGlowTwo 16s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(162, 128, 198, 0.42) 0%, rgba(162, 128, 198, 0) 70%);
+      animation: driftGlowTwo 17s ease-in-out infinite alternate;
     }
 
     @keyframes driftGlowOne {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(18vw, 12vh, 0) scale(1.12); }
+      100% { transform: translate3d(16vw, 10vh, 0) scale(1.1); }
     }
 
     @keyframes driftGlowTwo {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-16vw, -10vh, 0) scale(1.1); }
+      100% { transform: translate3d(-14vw, -9vh, 0) scale(1.08); }
     }
 
     #floating-lights {
@@ -110,7 +108,7 @@
 
     /* Subtle Cotton Paper Texture on Card */
     .paper-grain {
-      background-image: radial-gradient(rgba(59, 36, 80, 0.028) 1px, transparent 0);
+      background-image: radial-gradient(rgba(59, 36, 80, 0.022) 1px, transparent 0);
       background-size: 16px 16px;
     }
 
@@ -125,21 +123,21 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 38px;
+      height: 36px;
       padding: 0 13px;
       border-radius: 999px;
-      border: 1px solid rgba(59, 36, 80, 0.22);
+      border: 1px solid rgba(59, 36, 80, 0.18);
       background: rgba(255, 252, 255, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: var(--plum-main);
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 600;
       letter-spacing: 1px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(59, 36, 80, 0.14);
+      box-shadow: 0 6px 18px rgba(59, 36, 80, 0.12);
       transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -193,7 +191,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 46px 18px 28px 18px;
+      padding: 48px 18px 28px 18px;
       position: relative;
       z-index: 10;
     }
@@ -201,13 +199,13 @@
     .welcome-heading {
       font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
       font-weight: 400;
-      font-size: clamp(2.55rem, 11vw, 3.8rem);
+      font-size: clamp(2.6rem, 11vw, 3.9rem);
       line-height: 1.18;
       color: var(--plum-main);
       text-align: center;
-      margin-bottom: clamp(26px, 5vh, 44px);
+      margin-bottom: clamp(28px, 5vh, 46px);
       letter-spacing: 0.6px;
-      text-shadow: 0 2px 14px rgba(108, 72, 150, 0.14);
+      text-shadow: 0 2px 16px rgba(108, 72, 150, 0.12);
     }
 
     .envelope-stage {
@@ -223,7 +221,7 @@
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      filter: drop-shadow(0 20px 30px rgba(59, 36, 80, 0.24));
+      filter: drop-shadow(0 20px 30px rgba(59, 36, 80, 0.22));
     }
 
     .envelope-wrapper:focus-visible {
@@ -232,7 +230,6 @@
       border-radius: 8px;
     }
 
-    /* 1. Envelope Back Interior */
     .envelope-back {
       position: absolute;
       inset: 0;
@@ -241,7 +238,6 @@
       z-index: 1;
     }
 
-    /* 2. Cotton White Card Tucked Inside (Clean, no guest name/seats exposed on closed screen) */
     .letter-card {
       position: absolute;
       left: 5.5%;
@@ -251,7 +247,7 @@
       background-color: var(--paper-white);
       border-radius: 3px;
       padding: 8% 8%;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.13);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
       z-index: 3;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
       display: flex;
@@ -261,12 +257,13 @@
     }
 
     .letter-quote {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(0.68rem, 2.5vw, 0.84rem);
-      letter-spacing: 3px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.6rem, 2.2vw, 0.74rem);
+      letter-spacing: 2.8px;
       color: var(--ink-dark);
       text-align: center;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .letter-verse {
@@ -275,30 +272,30 @@
       letter-spacing: 1.5px;
       color: var(--ink-muted);
       text-align: right;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .letter-names {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(0.95rem, 3.6vw, 1.18rem);
-      line-height: 1.3;
-      letter-spacing: 1.5px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(1.12rem, 4.2vw, 1.42rem);
+      line-height: 1.15;
+      letter-spacing: 1.8px;
       color: var(--ink-dark);
       margin-bottom: 6px;
     }
 
     .letter-date-peek {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.44rem, 1.4vw, 0.52rem);
-      letter-spacing: 1.3px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(0.46rem, 1.45vw, 0.56rem);
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       color: var(--plum-main);
-      font-weight: 600;
       padding-top: 6px;
       border-top: 1px dotted #bdb6c4;
     }
 
-    /* 3. Deep Plum Front Pocket Folds */
     .pocket-layer {
       position: absolute;
       inset: 0;
@@ -331,7 +328,6 @@
       filter: drop-shadow(0 -3px 6px rgba(20, 10, 30, 0.25));
     }
 
-    /* 4. Blind-Debossed Split "DD" Monogram */
     .embossed-monogram {
       position: absolute;
       bottom: 6%;
@@ -346,7 +342,6 @@
       align-items: center;
     }
 
-    /* 5. Top Folding Plum Flap */
     .flap-top-wrap {
       position: absolute;
       inset: 0;
@@ -366,7 +361,6 @@
       border-radius: 6px 6px 0 0;
     }
 
-    /* Action Pill Button */
     .tap-pill {
       margin-top: clamp(22px, 4vh, 30px);
       display: inline-flex;
@@ -382,7 +376,7 @@
       font-weight: 500;
       letter-spacing: 2px;
       text-transform: uppercase;
-      box-shadow: 0 10px 24px rgba(59, 36, 80, 0.25);
+      box-shadow: 0 10px 24px rgba(59, 36, 80, 0.24);
       cursor: pointer;
       animation: gentlePulse 2.4s infinite ease-in-out;
       transition: background-color 0.25s ease, transform 0.2s ease;
@@ -397,7 +391,6 @@
       50% { transform: scale(1.04); }
     }
 
-    /* OPENED ENVELOPE STATES */
     .envelope-wrapper.is-open .flap-top-wrap {
       transform: rotateX(180deg);
       z-index: 2;
@@ -409,130 +402,137 @@
     }
 
     /* =====================================================
-       SCREEN 2: MOBILE-FIRST INVITATION CARD
-       (Full card + Confirm Attendance visible without scrolling)
+       SCREEN 2: BALANCED INVITATION CARD
+       Mobile: fits Confirm Attendance above the fold with clean spacing
+       Desktop/Tablet: generous editorial stationery spacing
        ===================================================== */
     .invitation-section {
       min-height: 100svh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 50px 12px 18px 12px;
+      padding: 52px 14px 20px 14px;
       position: relative;
       z-index: 10;
     }
 
     .physical-card {
-      background-color: rgba(254, 252, 255, 0.96);
+      background-color: rgba(255, 253, 254, 0.96);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       width: 100%;
-      max-width: 500px;
-      padding: 22px 22px 18px 22px;
-      box-shadow: 0 18px 46px rgba(59, 36, 80, 0.16);
+      max-width: 540px;
+      padding: 24px 22px 20px 22px;
+      box-shadow:
+        0 20px 52px rgba(59, 36, 80, 0.14),
+        0 2px 10px rgba(59, 36, 80, 0.05);
       border-radius: 6px;
       position: relative;
       text-align: left;
     }
 
-    /* Scripture Header */
+    /* Other invitation details: Montserrat */
     .scripture-block {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .scripture-quote {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.02rem, 4.2vw, 1.32rem);
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.92rem, 3.8vw, 1.24rem);
       font-weight: 400;
-      letter-spacing: clamp(3px, 1vw, 5px);
+      letter-spacing: clamp(3.5px, 1.1vw, 6px);
       color: var(--ink-dark);
       text-align: center;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .scripture-ref {
       font-family: 'Montserrat', sans-serif;
       font-size: clamp(0.5rem, 1.6vw, 0.6rem);
       font-weight: 500;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.7px;
       color: var(--ink-muted);
       text-align: right;
       padding-right: 4px;
     }
 
-    /* Parents Line */
     .parents-block {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.54rem, 1.7vw, 0.62rem);
+      font-size: clamp(0.54rem, 1.7vw, 0.64rem);
       font-weight: 500;
-      line-height: 1.5;
-      letter-spacing: 1px;
+      line-height: 1.6;
+      letter-spacing: 1.05px;
       text-transform: uppercase;
-      color: var(--ink-dark);
-      margin-bottom: 10px;
+      color: #3f3846;
+      margin-bottom: 12px;
     }
 
-    /* Couple Names */
+    /* Couple's names: Cormorant Garamond */
     .couple-block {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.42rem, 6vw, 2rem);
-      font-weight: 400;
-      line-height: 1.18;
-      letter-spacing: 1.8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.75rem, 7.2vw, 2.7rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: 2.2px;
       color: var(--ink-dark);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    /* Guest Dotted Line Section (Name only — NO seat info on main card) */
     .presence-block {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .small-caps-line {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.54rem, 1.7vw, 0.62rem);
+      font-size: clamp(0.54rem, 1.7vw, 0.63rem);
       font-weight: 500;
-      letter-spacing: 1px;
+      letter-spacing: 1.05px;
       text-transform: uppercase;
-      color: var(--ink-dark);
+      color: #3f3846;
     }
 
     .dotted-guest-slot {
-      margin: 6px 0 5px 0;
+      margin: 7px 0 6px 0;
       padding-bottom: 4px;
       border-bottom: 1.5px dotted #8a8490;
     }
 
+    /* Guest's name: Cormorant Garamond SemiBold */
     .printed-guest-name {
       display: block;
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1rem, 4.2vw, 1.2rem);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.3rem, 5.2vw, 1.68rem);
       font-weight: 600;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.6px;
+      line-height: 1.18;
       color: var(--plum-main);
       overflow-wrap: break-word;
     }
 
-    /* Wedding Date */
+    /* Wedding date: Playfair Display */
     .wedding-date {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(0.86rem, 3.2vw, 1.04rem);
-      font-weight: 600;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(0.84rem, 3.1vw, 1.06rem);
+      font-weight: 500;
       letter-spacing: 1.2px;
       color: var(--ink-dark);
+      margin-bottom: 12px;
+    }
+
+    .schedule-block {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.55rem, 1.75vw, 0.65rem);
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: 0.95px;
+      text-transform: uppercase;
+      color: #3f3846;
       margin-bottom: 10px;
     }
 
-    /* Ceremony & Reception Schedule */
-    .schedule-block {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.56rem, 1.8vw, 0.64rem);
-      font-weight: 500;
-      line-height: 1.48;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
+    .schedule-label {
       color: var(--ink-dark);
-      margin-bottom: 9px;
+      font-weight: 600;
     }
 
     .venue-link {
@@ -541,14 +541,14 @@
       border-bottom: 1px dotted #9b8aa8;
     }
 
-    /* Prominent Action Buttons (Immediately visible on mobile) */
     .card-actions {
-      margin-top: 13px;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
+    /* RSVP button: Montserrat SemiBold */
     .btn-primary-plum {
       flex: 1 1 100%;
       text-align: center;
@@ -563,8 +563,8 @@
       text-transform: uppercase;
       border-radius: 6px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(59, 36, 80, 0.24);
-      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(59, 36, 80, 0.22);
+      transition: background-color 0.25s ease, transform 0.2s ease;
     }
 
     .btn-primary-plum:hover {
@@ -580,7 +580,7 @@
       flex: 1 1 46%;
       text-align: center;
       padding: 9px 10px;
-      background-color: #f3edf9;
+      background-color: #f4eef9;
       color: var(--plum-main);
       text-decoration: none;
       font-family: 'Montserrat', sans-serif;
@@ -593,12 +593,11 @@
     }
 
     .btn-map-soft:hover {
-      background-color: #e8dcf4;
+      background-color: #e8ddf2;
     }
 
-    /* RSVP Footer Line */
     .rsvp-footer {
-      margin-top: 11px;
+      margin-top: 12px;
       padding-top: 10px;
       border-top: 1px solid #ebe4f2;
       font-family: 'Montserrat', sans-serif;
@@ -606,7 +605,7 @@
       font-weight: 500;
       letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: var(--ink-dark);
+      color: #4f4757;
       text-align: center;
     }
 
@@ -616,24 +615,59 @@
       border-bottom: 1px solid #c5bfd0;
     }
 
-    /* Generous Editorial Spacing on Taller Screens / Tablets / Desktop */
-    @media (min-width: 640px) and (min-height: 760px) {
+    /* Generous Editorial Spacing on ALL Tablets & Desktops */
+    @media (min-width: 640px) {
       .invitation-section {
-        padding: 56px 20px 36px 20px;
+        padding: 64px 24px 48px 24px;
       }
       .physical-card {
-        padding: 44px 40px 36px 40px;
+        padding: 50px 48px 40px 48px;
       }
-      .scripture-block { margin-bottom: 24px; }
-      .parents-block { margin-bottom: 18px; line-height: 1.75; }
-      .couple-block { margin-bottom: 20px; line-height: 1.28; }
-      .presence-block { margin-bottom: 20px; }
-      .dotted-guest-slot { margin: 11px 0 9px 0; }
-      .wedding-date { margin-bottom: 18px; }
-      .schedule-block { margin-bottom: 15px; line-height: 1.75; }
-      .card-actions { margin-top: 22px; gap: 10px; }
-      .btn-primary-plum { padding: 14px 22px; }
-      .rsvp-footer { margin-top: 18px; padding-top: 14px; }
+      .scripture-block {
+        margin-bottom: 30px;
+      }
+      .scripture-quote {
+        margin-bottom: 6px;
+      }
+      .parents-block {
+        line-height: 1.9;
+        margin-bottom: 24px;
+      }
+      .couple-block {
+        line-height: 1.15;
+        letter-spacing: 2.6px;
+        margin-bottom: 26px;
+      }
+      .presence-block {
+        margin-bottom: 26px;
+      }
+      .dotted-guest-slot {
+        margin: 12px 0 10px 0;
+        padding-bottom: 6px;
+      }
+      .wedding-date {
+        margin-bottom: 24px;
+      }
+      .schedule-block {
+        line-height: 1.85;
+        margin-bottom: 18px;
+      }
+      .card-actions {
+        margin-top: 26px;
+        gap: 10px;
+      }
+      .btn-primary-plum {
+        padding: 15px 24px;
+        letter-spacing: 1.8px;
+      }
+      .btn-map-soft {
+        padding: 11px 14px;
+        font-size: 0.62rem;
+      }
+      .rsvp-footer {
+        margin-top: 22px;
+        padding-top: 16px;
+      }
     }
 
     /* =====================================================
@@ -647,7 +681,7 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-      background: rgba(34, 18, 48, 0.56);
+      background: rgba(34, 18, 48, 0.54);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
@@ -719,10 +753,12 @@
       margin-bottom: 6px;
     }
 
+    /* Guest's name in modal: Cormorant Garamond SemiBold */
     .rsvp-guest-label {
-      font-family: 'Cinzel', serif;
-      font-size: 1.08rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.44rem;
       font-weight: 600;
+      letter-spacing: 0.5px;
       color: var(--ink-dark);
       margin-bottom: 16px;
       overflow-wrap: break-word;
@@ -730,13 +766,14 @@
 
     .rsvp-seat-box {
       background: linear-gradient(135deg, #f4eefb 0%, #ebe1f6 100%);
-      border: 1px solid rgba(98, 66, 132, 0.2);
+      border: 1px solid rgba(98, 66, 132, 0.18);
       border-radius: 8px;
       padding: 15px 16px;
       margin-bottom: 20px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.2rem;
-      line-height: 1.42;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 400;
+      line-height: 1.65;
       color: var(--plum-dark);
     }
 
@@ -807,11 +844,12 @@
     }
 
     .rsvp-status-note {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.08rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
       color: var(--ink-dark);
       margin-bottom: 12px;
-      line-height: 1.4;
+      line-height: 1.55;
     }
 
     .btn-whatsapp {
@@ -853,7 +891,6 @@
       font-weight: 600;
     }
 
-    /* Respect Reduced Motion Accessibility Preferences */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .lavender-backdrop::before,
@@ -873,12 +910,12 @@
 </head>
 <body>
 
-  <!-- Optional Local Wedding MP3 (Upload 'wedding-music.mp3' to GitHub anytime; otherwise built-in piano & strings plays automatically) -->
+  <!-- Optional Local Wedding MP3 (Upload 'wedding-music.mp3' next to index.html anytime) -->
   <audio id="bg-music" loop preload="metadata">
     <source src="wedding-music.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- Soft Animated Lavender Backdrop + Visible Translucent Purple Bubbles -->
+  <!-- Warm Soft Lavender Backdrop + Faded Ambient Bokeh Lights -->
   <div class="lavender-backdrop" aria-hidden="true"></div>
   <canvas id="floating-lights" aria-hidden="true"></canvas>
 
@@ -910,10 +947,8 @@
         tabindex="0"
         aria-label="Open wedding invitation envelope"
       >
-        <!-- Back Interior -->
         <div class="envelope-back"></div>
 
-        <!-- Cotton White Card Inside -->
         <div class="letter-card paper-grain">
           <p class="letter-quote">“WALK IN LOVE”</p>
           <p class="letter-verse">EPHESIANS 5:2</p>
@@ -921,14 +956,12 @@
           <p class="letter-date-peek">Saturday, 23 January 2027</p>
         </div>
 
-        <!-- Front Deep Plum Pocket -->
         <div class="pocket-layer">
           <div class="flap-left"></div>
           <div class="flap-right"></div>
           <div class="flap-bottom"></div>
         </div>
 
-        <!-- Blind-Debossed Split "DD" Monogram -->
         <div class="embossed-monogram" aria-hidden="true">
           <svg viewBox="0 0 260 150" width="100%" height="100%">
             <defs>
@@ -960,7 +993,6 @@
           </svg>
         </div>
 
-        <!-- Top Folding Envelope Flap -->
         <div class="flap-top-wrap">
           <div class="flap-top"></div>
         </div>
@@ -973,30 +1005,25 @@
   </section>
 
   <!-- =====================================================
-       SCREEN 2: CLEAN COTTON-WHITE INVITATION CARD
-       (NO seat count here; RSVP button visible without scrolling on mobile)
+       SCREEN 2: CLEAN, SPACIOUS INVITATION CARD
        ===================================================== -->
   <section class="invitation-section" id="invitation">
     <article class="physical-card paper-grain">
-      <!-- Scripture Quote -->
       <div class="scripture-block">
         <h2 class="scripture-quote">“WALK IN LOVE”</h2>
         <p class="scripture-ref">EPHESIANS 5:2</p>
       </div>
 
-      <!-- Parents -->
       <div class="parents-block">
         TOGETHER WITH THEIR PARENTS<br />
         MR. &amp; MRS. MAHINDA &nbsp;AND&nbsp; MR. &amp; MRS. JAGATH
       </div>
 
-      <!-- Couple Names -->
       <h2 class="couple-block">
         DILUKSHI<br />
         &amp; DHANUKA
       </h2>
 
-      <!-- Personalized Guest Name on the Dotted Line (No seat allocation exposed here) -->
       <div class="presence-block">
         <p class="small-caps-line">WOULD BE HONOURED BY THE PRESENCE OF</p>
         <div class="dotted-guest-slot">
@@ -1005,27 +1032,23 @@
         <p class="small-caps-line">AT THE CELEBRATION OF THEIR MARRIAGE</p>
       </div>
 
-      <!-- Wedding Date -->
       <p class="wedding-date">ON SATURDAY, 23 JANUARY 2027</p>
 
-      <!-- Holy Matrimony -->
       <div class="schedule-block">
-        HOLY MATRIMONY AT 3:30 PM<br />
+        <p class="schedule-label">Holy Matrimony at 3:30 PM</p>
         <a href="https://maps.google.com/?q=St.+Joseph's+Church+Malwatta+Negombo" target="_blank" rel="noopener" class="venue-link">
-          ST. JOSEPH'S CHURCH, MALWATTA, NEGOMBO
+          St. Joseph's Church, Malwatta, Negombo
         </a>
       </div>
 
-      <!-- Reception -->
       <div class="schedule-block">
-        RECEPTION TO FOLLOW &middot; FROM 7:00 PM ONWARDS<br />
-        GRAND BALLROOM,
+        <p class="schedule-label">Reception to Follow</p>
+        <p>From 7:00 PM Onwards &middot; Grand Ballroom</p>
         <a href="https://maps.google.com/?q=Suriya+Resort+Waikkal+Negombo" target="_blank" rel="noopener" class="venue-link">
-          SURIYA RESORT, WAIKKAL, NEGOMBO
+          Suriya Resort, Waikkal, Negombo
         </a>
       </div>
 
-      <!-- Primary Confirm Attendance Button + Quick Map Links -->
       <div class="card-actions">
         <button type="button" id="open-rsvp-btn" class="btn-primary-plum">
           Confirm Attendance
@@ -1038,7 +1061,6 @@
         </a>
       </div>
 
-      <!-- Physical Card RSVP Numbers -->
       <div class="rsvp-footer">
         RSVP: MAHINDA &ndash; <a href="tel:+94740646300">074 0646300</a> / JAGATH &ndash; <a href="tel:+94712399331">071 2399331</a>
       </div>
@@ -1098,59 +1120,64 @@
       "03": { name: "Mr. & Mrs. Fernando & Family", seats: 4 }
     };
 
-    // WHATSAPP NUMBER FOR RSVP REPLIES (94 + number without leading 0)
     const rsvpWhatsappNumber = "94740646300";
 
-    // READ '?id=' FROM URL (Preserves all existing links)
     const params = new URLSearchParams(window.location.search);
     const guestId = params.get("id");
     const guest = (guestId && guestList[guestId]) ? guestList[guestId] : { name: "Dear Guest", seats: 1 };
     const seatCount = Math.max(1, Number(guest.seats) || 1);
     const seatPhrase = seatCount === 1 ? "1 seat" : `${seatCount} seats`;
 
-    // Populate guest name ONLY (never expose seats on main invitation page)
     document.getElementById("card-guest-name").textContent = guest.name;
     document.getElementById("rsvp-guest-name").textContent = guest.name;
-
-    // Populate dynamic seat allocation message inside RSVP modal ONLY
     document.getElementById("rsvp-seat-message").innerHTML =
       `We have reserved <strong>${seatPhrase}</strong> in your honor. Kindly confirm your attendance.`;
 
-    // Accessibility check for reduced motion
     const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // =====================================================
-    // ENHANCED SOFT PURPLE BUBBLE ANIMATION (Optimized for Mobile)
+    // SOFT, WARM FADED BOKEH GLOWS (No outlines, no cartoon dots)
     // =====================================================
     const canvas = document.getElementById("floating-lights");
     const ctx = canvas.getContext("2d");
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let bubbles = [];
+    let orbs = [];
 
-    function initBubbles() {
-      const count = width < 640 ? 28 : 42;
-      bubbles = [];
+    function initOrbs() {
+      const isMobile = width < 640;
+      const count = isMobile ? 22 : 30;
+      orbs = [];
+
+      const palettes = [
+        { rgb: [255, 250, 245], alpha: [0.34, 0.56] }, // warm pearl light
+        { rgb: [170, 134, 206], alpha: [0.16, 0.28] }, // soft muted lavender
+        { rgb: [214, 178, 218], alpha: [0.18, 0.30] }  // warm blush lilac
+      ];
+
       for (let i = 0; i < count; i++) {
-        const tier = Math.random();
-        let r;
-        if (tier < 0.35) r = Math.random() * 5 + 3;          // delicate pearl specks
-        else if (tier < 0.80) r = Math.random() * 14 + 9;    // classic floating bubbles
-        else r = Math.random() * 20 + 24;                    // soft background bokeh globes
+        const isSoftGlow = i < Math.floor(count * 0.72);
+        const palette = palettes[i % palettes.length];
+        const r = isSoftGlow
+          ? (isMobile ? Math.random() * 26 + 14 : Math.random() * 38 + 20)
+          : (Math.random() * 5 + 3.5);
 
-        bubbles.push({
+        orbs.push({
+          baseX: Math.random() * width,
           x: Math.random() * width,
           y: Math.random() * height,
-          baseX: Math.random() * width,
           r,
-          vy: -(Math.random() * 0.42 + 0.18) * (tier < 0.35 ? 1.15 : 0.85),
-          swayAmp: Math.random() * 18 + 8,
-          swayFreq: Math.random() * 0.008 + 0.004,
-          phase: Math.random() * Math.PI * 2,
-          alpha: tier > 0.8 ? (Math.random() * 0.16 + 0.12) : (Math.random() * 0.22 + 0.18),
-          isBokeh: tier > 0.8,
-          tint: Math.random() > 0.5 ? [132, 86, 178] : [162, 118, 206]
+          vy: -(Math.random() * 0.28 + 0.10),
+          swayAmp: Math.random() * 22 + 8,
+          swayFreq: Math.random() * 0.006 + 0.003,
+          swayPhase: Math.random() * Math.PI * 2,
+          twinklePhase: Math.random() * Math.PI * 2,
+          twinkleFreq: Math.random() * 0.012 + 0.005,
+          rgb: palette.rgb,
+          baseAlpha: isSoftGlow
+            ? palette.alpha[0] + Math.random() * (palette.alpha[1] - palette.alpha[0])
+            : 0.42 + Math.random() * 0.25
         });
       }
     }
@@ -1162,81 +1189,57 @@
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initBubbles();
-      if (prefersReducedMotion) drawBubbles(false);
+      initOrbs();
+      if (prefersReducedMotion) drawOrbs(false);
     }
 
-    function drawBubbles(advance = true) {
+    function drawOrbs(advance = true) {
       ctx.clearRect(0, 0, width, height);
 
-      for (const b of bubbles) {
+      for (const o of orbs) {
         if (advance) {
-          b.y += b.vy;
-          b.phase += b.swayFreq;
-          b.x = b.baseX + Math.sin(b.phase) * b.swayAmp;
+          o.y += o.vy;
+          o.swayPhase += o.swayFreq;
+          o.twinklePhase += o.twinkleFreq;
+          o.x = o.baseX + Math.sin(o.swayPhase) * o.swayAmp;
 
-          if (b.y < -b.r - 20) {
-            b.y = height + b.r + 16;
-            b.baseX = Math.random() * width;
+          if (o.y < -o.r - 20) {
+            o.y = height + o.r + 20;
+            o.baseX = Math.random() * width;
           }
         }
 
-        const [cr, cg, cb] = b.tint;
+        const fade = 0.65 + 0.35 * Math.sin(o.twinklePhase);
+        const alpha = o.baseAlpha * fade;
+        const [r, g, b] = o.rgb;
 
-        if (b.isBokeh) {
-          const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-          grad.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${b.alpha})`);
-          grad.addColorStop(0.65, `rgba(${cr}, ${cg}, ${cb}, ${b.alpha * 0.45})`);
-          grad.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          // Soft translucent lavender bubble with delicate rim + pearl highlight
-          const grad = ctx.createRadialGradient(
-            b.x - b.r * 0.28, b.y - b.r * 0.28, b.r * 0.1,
-            b.x, b.y, b.r
-          );
-          grad.addColorStop(0, `rgba(255, 252, 255, ${Math.min(0.65, b.alpha + 0.28)})`);
-          grad.addColorStop(0.6, `rgba(${cr}, ${cg}, ${cb}, ${b.alpha * 0.45})`);
-          grad.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, ${b.alpha * 0.85})`);
+        const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha})`);
+        grad.addColorStop(0.4, `rgba(${r}, ${g}, ${b}, ${alpha * 0.52})`);
+        grad.addColorStop(0.76, `rgba(${r}, ${g}, ${b}, ${alpha * 0.14})`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
 
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${b.alpha * 0.9})`;
-          ctx.lineWidth = b.r > 8 ? 0.9 : 0.6;
-          ctx.stroke();
-
-          if (b.r > 9) {
-            ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.75, b.alpha + 0.35)})`;
-            ctx.beginPath();
-            ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.16, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      if (advance) requestAnimationFrame(() => drawBubbles(true));
+      if (advance) requestAnimationFrame(() => drawOrbs(true));
     }
 
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-    if (!prefersReducedMotion) requestAnimationFrame(() => drawBubbles(true));
+    if (!prefersReducedMotion) requestAnimationFrame(() => drawOrbs(true));
 
     // =====================================================
     // ROMANTIC INSTRUMENTAL BACKGROUND MUSIC
-    // (Uses 'wedding-music.mp3' if uploaded; otherwise plays built-in
-    // soft felt piano + warm violin-pad progression in D Major)
     // =====================================================
     const bgAudio = document.getElementById("bg-music");
     const musicToggle = document.getElementById("music-toggle");
     const musicLabel = document.getElementById("music-label");
 
-    let mp3Available = false; // checked quietly in background
+    let mp3Available = false;
     let audioCtx = null;
     let masterGain = null;
     let synthTimer = null;
@@ -1246,23 +1249,21 @@
 
     bgAudio.volume = 0.38;
 
-    // Quietly verify if a custom wedding-music.mp3 exists alongside index.html
     if (window.location.protocol !== "file:" && typeof fetch === "function") {
       fetch("wedding-music.mp3", { method: "HEAD" })
         .then((res) => { mp3Available = res.ok; })
         .catch(() => { mp3Available = false; });
     }
 
-    // D Major romantic piano + string-pad chord progression (~68 BPM)
     const progression = [
-      { bass: 146.83, pad: [185.00, 220.00, 293.66], arp: [293.66, 440.00, 369.99, 440.00], mel: [739.99, null, 659.25, null] }, // D
-      { bass: 138.59, pad: [164.81, 220.00, 277.18], arp: [277.18, 440.00, 329.63, 440.00], mel: [659.25, null, 554.37, null] }, // A/C#
-      { bass: 123.47, pad: [146.83, 185.00, 246.94], arp: [246.94, 369.99, 293.66, 369.99], mel: [587.33, null, 739.99, null] }, // Bm
-      { bass: 110.00, pad: [138.59, 185.00, 220.00], arp: [220.00, 369.99, 277.18, 369.99], mel: [554.37, null, 440.00, null] }, // F#m/A
-      { bass: 98.00,  pad: [123.47, 146.83, 185.00], arp: [196.00, 293.66, 246.94, 369.99], mel: [493.88, null, 587.33, null] }, // Gmaj7
-      { bass: 92.50,  pad: [110.00, 146.83, 185.00], arp: [185.00, 293.66, 220.00, 293.66], mel: [440.00, null, 369.99, null] }, // D/F#
-      { bass: 98.00,  pad: [123.47, 146.83, 196.00], arp: [196.00, 293.66, 246.94, 392.00], mel: [493.88, null, 587.33, null] }, // G
-      { bass: 110.00, pad: [138.59, 164.81, 220.00], arp: [220.00, 329.63, 293.66, 277.18], mel: [659.25, null, 659.25, null] }  // A (gentle turnaround)
+      { bass: 146.83, pad: [185.00, 220.00, 293.66], arp: [293.66, 440.00, 369.99, 440.00], mel: [739.99, null, 659.25, null] },
+      { bass: 138.59, pad: [164.81, 220.00, 277.18], arp: [277.18, 440.00, 329.63, 440.00], mel: [659.25, null, 554.37, null] },
+      { bass: 123.47, pad: [146.83, 185.00, 246.94], arp: [246.94, 369.99, 293.66, 369.99], mel: [587.33, null, 739.99, null] },
+      { bass: 110.00, pad: [138.59, 185.00, 220.00], arp: [220.00, 369.99, 277.18, 369.99], mel: [554.37, null, 440.00, null] },
+      { bass: 98.00,  pad: [123.47, 146.83, 185.00], arp: [196.00, 293.66, 246.94, 369.99], mel: [493.88, null, 587.33, null] },
+      { bass: 92.50,  pad: [110.00, 146.83, 185.00], arp: [185.00, 293.66, 220.00, 293.66], mel: [440.00, null, 369.99, null] },
+      { bass: 98.00,  pad: [123.47, 146.83, 196.00], arp: [196.00, 293.66, 246.94, 392.00], mel: [493.88, null, 587.33, null] },
+      { bass: 110.00, pad: [138.59, 164.81, 220.00], arp: [220.00, 329.63, 293.66, 277.18], mel: [659.25, null, 659.25, null] }
     ];
 
     function ensureAudioContext() {
@@ -1290,13 +1291,12 @@
       const osc = audioCtx.createOscillator();
       const osc2 = audioCtx.createOscillator();
       const g = audioCtx.createGain();
+      const g2 = audioCtx.createGain();
 
       osc.type = "triangle";
       osc2.type = "sine";
       osc.frequency.setValueAtTime(freq, startTime);
       osc2.frequency.setValueAtTime(freq * 2, startTime);
-
-      const g2 = audioCtx.createGain();
       g2.gain.value = 0.16;
 
       g.gain.setValueAtTime(0.0001, startTime);
@@ -1346,7 +1346,7 @@
       if (!audioCtx || !isMusicPlaying) return;
       const chord = progression[barIndex % progression.length];
       const now = audioCtx.currentTime + 0.05;
-      const beat = 0.88; // ~68 BPM
+      const beat = 0.88;
 
       playPianoNote(chord.bass, now, beat * 3.8, 0.24);
       playStringPad(chord.pad, now, beat * 4.1, 0.048);
@@ -1355,7 +1355,6 @@
         playPianoNote(freq, now + i * beat, beat * 2.2, 0.14);
       });
 
-      // Soft high melodic touch every beat-pair on repeat phrases
       chord.mel.forEach((freq, i) => {
         if (freq && (barIndex >= 2 || i === 0)) {
           playPianoNote(freq, now + i * beat + 0.04, beat * 2.6, 0.095);
@@ -1416,7 +1415,6 @@
               updateMusicUI(true);
             })
             .catch(() => {
-              // If MP3 playback is rejected or unsupported, use built-in piano & strings
               mp3Available = false;
               startSynth();
             });
@@ -1436,7 +1434,6 @@
       stopSynth();
     }
 
-    // Manual mute / play toggle button
     musicToggle.addEventListener("click", (e) => {
       e.stopPropagation();
       if (isMusicPlaying) {
@@ -1448,18 +1445,15 @@
       }
     });
 
-    // Attempt gentle autoplay on load; mobile browsers seamlessly start on first tap
     window.addEventListener("DOMContentLoaded", () => {
       if (mp3Available) startMusic();
     });
 
-    function unlockOnFirstInteraction(e) {
+    document.addEventListener("pointerdown", (e) => {
       if (e.target.closest("#music-toggle")) return;
       if (!userManuallyMuted && !isMusicPlaying) startMusic();
-    }
-    document.addEventListener("pointerdown", unlockOnFirstInteraction, { once: true });
+    }, { once: true });
 
-    // Pause cleanly when guest switches to WhatsApp / locks phone; resume upon return
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         if (isMusicPlaying) pauseMusic();
@@ -1477,7 +1471,6 @@
 
     function openEnvelope() {
       if (!userManuallyMuted && !isMusicPlaying) startMusic();
-
       const scrollBehavior = prefersReducedMotion ? "auto" : "smooth";
 
       if (!isOpened) {
