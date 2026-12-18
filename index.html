@@ -109,7 +109,7 @@
       pointer-events: none;
     }
 
-    /* Invisible YouTube Audio Player Container (200x200 kept for browser playback compliance) */
+    /* Invisible YouTube Audio Player Container */
     .yt-audio-holder {
       position: fixed;
       bottom: 0;
@@ -348,14 +348,14 @@
       filter: drop-shadow(0 -3px 6px rgba(20, 10, 30, 0.25));
     }
 
-    /* High-Visibility Pearl-Lavender Foil "DD" Monogram */
+    /* Restored Original Subtle Blind-Debossed "DD" Monogram */
     .embossed-monogram {
       position: absolute;
-      bottom: 4.5%;
+      bottom: 6%;
       left: 50%;
       transform: translateX(-50%);
-      width: 50%;
-      max-width: 215px;
+      width: 47%;
+      max-width: 192px;
       z-index: 5;
       pointer-events: none;
       display: flex;
@@ -424,7 +424,6 @@
 
     /* =====================================================
        SCREEN 2: EXPANDED FULL-SCREEN INVITATION CARD
-       Occupies nearly the entire viewport across mobile, tablet & desktop
        ===================================================== */
     .invitation-section {
       min-height: 100svh;
@@ -460,7 +459,6 @@
       text-align: center;
     }
 
-    /* Delicate Inner Lavender Corner Accent Line */
     .physical-card::before {
       content: "";
       position: absolute;
@@ -480,7 +478,6 @@
       z-index: 1;
     }
 
-    /* Subtle Lavender Ornamental Divider */
     .soft-divider {
       display: flex;
       align-items: center;
@@ -506,7 +503,6 @@
       border-radius: 1px;
     }
 
-    /* Scripture Header (Montserrat) */
     .scripture-block {
       margin-bottom: 2px;
     }
@@ -528,7 +524,6 @@
       color: var(--ink-muted);
     }
 
-    /* Parents (Montserrat) */
     .parents-block {
       font-family: 'Montserrat', sans-serif;
       font-size: clamp(0.6rem, 2vw, 0.72rem);
@@ -539,7 +534,6 @@
       color: var(--ink-soft);
     }
 
-    /* Couple Names (Cormorant Garamond) */
     .couple-block {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(2.15rem, 9.2vw, 3.9rem);
@@ -556,7 +550,6 @@
       margin-right: 4px;
     }
 
-    /* Presence & Personalized Guest Name (Cormorant Garamond SemiBold) */
     .presence-block {
       max-width: 560px;
       width: 100%;
@@ -590,7 +583,6 @@
       overflow-wrap: break-word;
     }
 
-    /* Wedding Date (Playfair Display) */
     .wedding-date {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(0.95rem, 3.5vw, 1.32rem);
@@ -602,7 +594,6 @@
       border-radius: 6px;
     }
 
-    /* Ceremony & Reception Schedule Grid (Montserrat) */
     .schedule-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -644,7 +635,6 @@
       opacity: 0.78;
     }
 
-    /* Card Bottom Section: Prominent RSVP Button + Maps + Phone Footer */
     .card-bottom {
       position: relative;
       z-index: 1;
@@ -661,7 +651,7 @@
       gap: 10px;
     }
 
-    /* RSVP button: Montserrat SemiBold */
+    /* Main RSVP Button: CLICK HERE TO RSVP (Montserrat SemiBold) */
     .btn-primary-plum {
       flex: 1 1 100%;
       text-align: center;
@@ -730,7 +720,6 @@
       font-weight: 600;
     }
 
-    /* Tablet & Desktop: Spacious Near-Full-Screen Suite Layout */
     @media (min-width: 640px) {
       .invitation-section {
         padding: 20px 24px;
@@ -798,7 +787,6 @@
       }
     }
 
-    /* Compact adjustments for very short phones */
     @media (max-height: 670px) and (max-width: 639px) {
       .physical-card {
         padding: 46px 18px 18px 18px;
@@ -816,7 +804,8 @@
     }
 
     /* =====================================================
-       RSVP MODAL (Guest Count Selector & WhatsApp Flow)
+       COMBINED SINGLE-PAGE RSVP MODAL
+       (Attendance Selection + Conditional Guest Count + Confirm RSVP)
        ===================================================== */
     .rsvp-backdrop {
       position: fixed;
@@ -845,10 +834,10 @@
       max-width: 440px;
       max-height: 92svh;
       overflow-y: auto;
-      background: linear-gradient(175deg, #ffffff 0%, #faf5fe 100%);
-      border: 1px solid rgba(124, 86, 166, 0.2);
-      border-radius: 16px;
-      padding: 34px 24px 26px 24px;
+      background: linear-gradient(175deg, #ffffff 0%, #f8f2fd 100%);
+      border: 1px solid rgba(124, 86, 166, 0.22);
+      border-radius: 18px;
+      padding: 36px 26px 28px 26px;
       text-align: center;
       box-shadow: 0 28px 64px rgba(24, 11, 36, 0.36);
       transform: translateY(18px) scale(0.96);
@@ -882,112 +871,143 @@
       background: #e3d4f1;
     }
 
-    .rsvp-kicker {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
     .rsvp-modal-title {
       font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.55rem;
+      font-size: 2.65rem;
       font-weight: 400;
       color: var(--plum-main);
       line-height: 1.12;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .rsvp-guest-label {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.62rem;
+      font-size: 1.68rem;
       font-weight: 600;
       letter-spacing: 0.5px;
       color: var(--plum-dark);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       overflow-wrap: break-word;
     }
 
     .rsvp-prompt {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.78rem;
-      line-height: 1.55;
-      color: var(--ink-muted);
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-question {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: var(--plum-main);
       margin-bottom: 18px;
     }
 
+    /* A. Attendance Options */
     .rsvp-choices {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .rsvp-choices.is-nudge {
+      animation: softNudge 0.35s ease;
+    }
+
+    @keyframes softNudge {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
     }
 
     .rsvp-choice-btn {
       width: 100%;
-      padding: 13px 10px;
-      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 10px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s ease;
-      line-height: 1.3;
+      transition: all 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .rsvp-choice-btn:focus-visible {
+      outline: 2px solid var(--lavender-accent);
+      outline-offset: 2px;
     }
 
     .rsvp-accept {
-      background-color: #f6f0fb;
+      background-color: #f6f0fc;
       color: var(--plum-main);
-      border: 1.5px solid #c9b5dc;
+      border: 1.5px solid #cbb6de;
     }
 
     .rsvp-accept:hover {
-      background-color: #ede2f7;
+      background-color: #ede1f7;
     }
 
     .rsvp-accept.is-selected {
       background: linear-gradient(135deg, var(--plum-main) 0%, var(--plum-dark) 100%);
       color: #ffffff;
       border-color: var(--plum-main);
-      box-shadow: 0 8px 18px rgba(59, 36, 80, 0.24);
+      box-shadow: 0 8px 20px rgba(59, 36, 80, 0.26);
     }
 
     .rsvp-decline {
       background-color: #ffffff;
       color: var(--ink-soft);
-      border: 1.5px solid #d7cadf;
+      border: 1.5px solid #d7cade;
     }
 
     .rsvp-decline:hover {
-      background-color: #f6f0fb;
+      background-color: #f7f2fb;
     }
 
     .rsvp-decline.is-selected {
-      background-color: #6b5d77;
+      background: linear-gradient(135deg, #746284 0%, #564564 100%);
       color: #ffffff;
-      border-color: #6b5d77;
-      box-shadow: 0 8px 18px rgba(74, 62, 84, 0.22);
+      border-color: #5e4d6c;
+      box-shadow: 0 8px 18px rgba(74, 62, 84, 0.24);
     }
 
-    /* Guest Count Stepper Panel (shown ONLY when attending) */
+    /* B. Conditional Guest Count Stepper (Smooth Collapse/Reveal) */
+    .guest-counter-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      margin-bottom: 0;
+      transition: grid-template-rows 0.3s ease, opacity 0.25s ease, margin-bottom 0.3s ease, visibility 0.3s ease;
+    }
+
+    .guest-counter-wrap.is-visible {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      margin-bottom: 18px;
+    }
+
+    .guest-counter-inner {
+      overflow: hidden;
+    }
+
     .guest-counter-panel {
-      display: none;
-      margin-top: 4px;
-      margin-bottom: 16px;
       padding: 18px 16px 16px 16px;
       border-radius: 12px;
-      background: linear-gradient(145deg, #f5effb 0%, #ede3f7 100%);
+      background: linear-gradient(145deg, #f4edfb 0%, #ece2f6 100%);
       border: 1px solid rgba(124, 86, 166, 0.2);
-      animation: fadeSlideUp 0.25s ease;
-    }
-
-    .guest-counter-panel.is-visible {
-      display: block;
     }
 
     .counter-label {
@@ -1004,7 +1024,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 22px;
       background: #ffffff;
       padding: 8px 12px;
       border-radius: 999px;
@@ -1059,63 +1079,59 @@
     .counter-hint {
       margin-top: 10px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.62rem;
+      font-size: 0.61rem;
       color: var(--ink-muted);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
-    .rsvp-next-panel {
-      display: none;
-      padding-top: 14px;
-      border-top: 1px solid rgba(138, 100, 178, 0.18);
-      animation: fadeSlideUp 0.25s ease;
-    }
-
-    .rsvp-next-panel.is-visible {
-      display: block;
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .rsvp-status-note {
+    /* Inline Validation / Setup Feedback */
+    .rsvp-feedback {
+      min-height: 18px;
+      margin-bottom: 10px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 400;
-      color: var(--ink-soft);
-      margin-bottom: 14px;
-      line-height: 1.55;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      color: #7c3862;
     }
 
-    .btn-whatsapp {
+    /* C. Confirm RSVP Button (Launches WhatsApp) */
+    .btn-confirm-rsvp {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       width: 100%;
-      padding: 14px 16px;
-      background-color: #1f6c43;
-      color: #ffffff;
-      text-decoration: none;
+      padding: 15px 18px;
       border-radius: 9px;
+      text-decoration: none;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      box-shadow: 0 8px 20px rgba(31, 108, 67, 0.26);
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      background: linear-gradient(135deg, var(--plum-main) 0%, var(--plum-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(59, 36, 80, 0.25);
+      transition: transform 0.18s ease, opacity 0.22s ease, box-shadow 0.2s ease, background 0.25s ease;
     }
 
-    .btn-whatsapp:hover {
-      background-color: #185735;
+    .btn-confirm-rsvp:hover:not(.is-pending) {
+      background: linear-gradient(135deg, var(--plum-light) 0%, var(--plum-main) 100%);
       transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(59, 36, 80, 0.3);
+    }
+
+    .btn-confirm-rsvp:active:not(.is-pending) {
+      transform: scale(0.98);
+    }
+
+    .btn-confirm-rsvp.is-pending {
+      background: linear-gradient(135deg, #9d8ab0 0%, #86729a 100%);
+      box-shadow: none;
+      opacity: 0.78;
     }
 
     .rsvp-alt-note {
-      margin-top: 12px;
+      margin-top: 14px;
       font-family: 'Montserrat', sans-serif;
       font-size: 0.58rem;
       letter-spacing: 0.6px;
@@ -1134,13 +1150,15 @@
       .lavender-backdrop::before,
       .lavender-backdrop::after,
       .tap-pill,
-      .music-toggle.is-playing .music-bars span {
+      .music-toggle.is-playing .music-bars span,
+      .rsvp-choices.is-nudge {
         animation: none !important;
       }
       .letter-card,
       .flap-top-wrap,
       .rsvp-backdrop,
-      .rsvp-modal {
+      .rsvp-modal,
+      .guest-counter-wrap {
         transition-duration: 0.01ms !important;
       }
     }
@@ -1152,7 +1170,6 @@
   <div class="yt-audio-holder" aria-hidden="true">
     <div id="yt-music-player"></div>
   </div>
-  <!-- Optional Local MP3 Backup (only used if YouTube embed is blocked and 'wedding-music.mp3' is uploaded) -->
   <audio id="bg-music-fallback" loop preload="none">
     <source src="wedding-music.mp3" type="audio/mpeg" />
   </audio>
@@ -1204,57 +1221,49 @@
           <div class="flap-bottom"></div>
         </div>
 
-        <!-- Enhanced Pearl-Lavender Foil Split "DD" Monogram -->
+        <!-- Original Subtle Blind-Debossed Split "DD" Monogram (Purple Family Only) -->
         <div class="embossed-monogram" aria-hidden="true">
           <svg viewBox="0 0 260 150" width="100%" height="100%">
             <defs>
-              <linearGradient id="monogram-foil" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f5eefb" />
-                <stop offset="48%" stop-color="#d7c3e8" />
-                <stop offset="100%" stop-color="#b99fd0" />
-              </linearGradient>
-
-              <linearGradient id="line-fade" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#e7d9f2" stop-opacity="0" />
-                <stop offset="22%" stop-color="#e7d9f2" stop-opacity="0.72" />
-                <stop offset="78%" stop-color="#e7d9f2" stop-opacity="0.72" />
-                <stop offset="100%" stop-color="#e7d9f2" stop-opacity="0" />
-              </linearGradient>
-
-              <filter id="soft-emboss" x="-15%" y="-15%" width="130%" height="135%">
-                <feDropShadow dx="0" dy="1.8" stdDeviation="1.6" flood-color="#190926" flood-opacity="0.72" />
-              </filter>
-
               <clipPath id="clip-top">
-                <rect x="0" y="0" width="260" height="62" />
+                <rect x="0" y="0" width="260" height="63" />
               </clipPath>
               <clipPath id="clip-bottom">
-                <rect x="0" y="88" width="260" height="62" />
+                <rect x="0" y="87" width="260" height="63" />
               </clipPath>
+              <linearGradient id="deboss-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6b4b88" stop-opacity="0" />
+                <stop offset="22%" stop-color="#6b4b88" stop-opacity="0.45" />
+                <stop offset="78%" stop-color="#6b4b88" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#6b4b88" stop-opacity="0" />
+              </linearGradient>
             </defs>
 
-            <g filter="url(#soft-emboss)">
-              <g clip-path="url(#clip-top)" font-family="'Cinzel', Georgia, serif" font-size="114" font-weight="600" text-anchor="middle">
-                <text x="130" y="114" fill="url(#monogram-foil)" letter-spacing="7">DD</text>
-              </g>
+            <!-- Top Half of Split "DD" -->
+            <g clip-path="url(#clip-top)" font-family="'Cinzel', Georgia, serif" font-size="112" font-weight="600" text-anchor="middle">
+              <text x="128.6" y="113.5" fill="#1d0d2a" letter-spacing="6">DD</text>
+              <text x="131.3" y="116.2" fill="#6f4e8e" letter-spacing="6" opacity="0.88">DD</text>
+              <text x="130" y="115" fill="#321b45" letter-spacing="6">DD</text>
+            </g>
 
-              <line x1="40" y1="65.5" x2="220" y2="65.5" stroke="url(#line-fade)" stroke-width="0.9" />
-              <line x1="40" y1="84.5" x2="220" y2="84.5" stroke="url(#line-fade)" stroke-width="0.9" />
+            <!-- Delicate Engraved Hairline Dividers -->
+            <line x1="38" y1="65.2" x2="222" y2="65.2" stroke="#1e0d2b" stroke-width="0.7" opacity="0.35" />
+            <line x1="38" y1="66" x2="222" y2="66" stroke="url(#deboss-line)" stroke-width="0.7" />
+            <line x1="38" y1="84.2" x2="222" y2="84.2" stroke="#1e0d2b" stroke-width="0.7" opacity="0.35" />
+            <line x1="38" y1="85" x2="222" y2="85" stroke="url(#deboss-line)" stroke-width="0.7" />
 
-              <text
-                x="130"
-                y="78.8"
-                font-family="'Montserrat', sans-serif"
-                font-size="10.8"
-                font-weight="600"
-                letter-spacing="2.4"
-                text-anchor="middle"
-                fill="#f6effb"
-              >DILUKSHI &amp; DHANUKA</text>
+            <!-- Center Engraved Couple Names -->
+            <g font-family="'Montserrat', sans-serif" font-size="10.4" font-weight="600" text-anchor="middle">
+              <text x="129.3" y="78.4" fill="#1c0c28" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
+              <text x="130.7" y="79.6" fill="#7c5a9b" letter-spacing="2.3" opacity="0.9">DILUKSHI &amp; DHANUKA</text>
+              <text x="130" y="79" fill="#341c47" letter-spacing="2.3">DILUKSHI &amp; DHANUKA</text>
+            </g>
 
-              <g clip-path="url(#clip-bottom)" font-family="'Cinzel', Georgia, serif" font-size="114" font-weight="600" text-anchor="middle">
-                <text x="130" y="114" fill="url(#monogram-foil)" letter-spacing="7">DD</text>
-              </g>
+            <!-- Bottom Half of Split "DD" -->
+            <g clip-path="url(#clip-bottom)" font-family="'Cinzel', Georgia, serif" font-size="112" font-weight="600" text-anchor="middle">
+              <text x="128.6" y="113.5" fill="#1d0d2a" letter-spacing="6">DD</text>
+              <text x="131.3" y="116.2" fill="#6f4e8e" letter-spacing="6" opacity="0.88">DD</text>
+              <text x="130" y="115" fill="#321b45" letter-spacing="6">DD</text>
             </g>
           </svg>
         </div>
@@ -1326,7 +1335,7 @@
       <div class="card-bottom">
         <div class="card-actions">
           <button type="button" id="open-rsvp-btn" class="btn-primary-plum">
-            Confirm Attendance
+            Click Here to RSVP
           </button>
           <a href="https://maps.google.com/?q=St.+Joseph's+Church+Malwatta+Negombo" target="_blank" rel="noopener" class="btn-map-soft">
             Church Map
@@ -1344,7 +1353,7 @@
   </section>
 
   <!-- =====================================================
-       RSVP MODAL POPUP (No Reserved Counts — Guest Count Selector Only)
+       COMBINED SINGLE-PAGE RSVP MODAL
        ===================================================== -->
   <div
     class="rsvp-backdrop"
@@ -1357,47 +1366,68 @@
     <div class="rsvp-modal">
       <button type="button" class="modal-close" id="close-rsvp-btn" aria-label="Close RSVP dialog">&times;</button>
 
-      <p class="rsvp-kicker">Kindly Respond</p>
-      <h2 class="rsvp-modal-title" id="rsvp-modal-title">RSVP</h2>
+      <h2 class="rsvp-modal-title" id="rsvp-modal-title">Kindly RSVP</h2>
       <p class="rsvp-guest-label" id="rsvp-guest-name">Dear Guest</p>
-      <p class="rsvp-prompt">Please let us know if you will be joining us to celebrate our special day.</p>
+      <p class="rsvp-prompt">We would be delighted to celebrate our special day with you.</p>
+      <p class="rsvp-question">Will you be joining us?</p>
 
-      <div class="rsvp-choices">
-        <button type="button" class="rsvp-choice-btn rsvp-accept" id="btn-confirm-yes">
-          Yes, Attending
+      <!-- A. Attendance Selection -->
+      <div class="rsvp-choices" id="rsvp-choices">
+        <button type="button" class="rsvp-choice-btn rsvp-accept" id="btn-accept" aria-pressed="false">
+          <span aria-hidden="true">💜</span> Joyfully Accept
         </button>
-        <button type="button" class="rsvp-choice-btn rsvp-decline" id="btn-confirm-no">
-          Unable to Attend
+        <button type="button" class="rsvp-choice-btn rsvp-decline" id="btn-decline" aria-pressed="false">
+          <span aria-hidden="true">🌸</span> Regretfully Decline
         </button>
       </div>
 
-      <!-- Guest Count Selector (Shown ONLY when Attending is selected) -->
-      <div class="guest-counter-panel" id="guest-counter-panel" role="group" aria-label="Number of Guests Attending">
-        <p class="counter-label">Number of Guests Attending</p>
-        <div class="counter-control">
-          <button type="button" class="counter-btn" id="btn-count-minus" aria-label="Decrease guest count">&minus;</button>
-          <span class="counter-value" id="guest-count-value" aria-live="polite">1</span>
-          <button type="button" class="counter-btn" id="btn-count-plus" aria-label="Increase guest count">+</button>
+      <!-- B. Conditional Guest Count Selector (Shown ONLY for Joyfully Accept) -->
+      <div class="guest-counter-wrap" id="guest-counter-wrap" aria-hidden="true">
+        <div class="guest-counter-inner">
+          <div class="guest-counter-panel" role="group" aria-label="Number of Guests Attending">
+            <p class="counter-label">Number of Guests Attending</p>
+            <div class="counter-control">
+              <button type="button" class="counter-btn" id="btn-count-minus" aria-label="Decrease guest count" disabled>&minus;</button>
+              <span class="counter-value" id="guest-count-value" aria-live="polite">1</span>
+              <button type="button" class="counter-btn" id="btn-count-plus" aria-label="Increase guest count" disabled>+</button>
+            </div>
+            <p class="counter-hint">Tap + or &minus; to choose the exact number attending.</p>
+          </div>
         </div>
-        <p class="counter-hint">Tap + or &minus; to choose the exact number attending.</p>
       </div>
 
-      <div class="rsvp-next-panel" id="rsvp-next-panel">
-        <p class="rsvp-status-note" id="rsvp-status-note"></p>
-        <a id="whatsapp-rsvp-link" href="#" target="_blank" rel="noopener" class="btn-whatsapp">
-          Confirm &amp; Send via WhatsApp
-        </a>
-        <p class="rsvp-alt-note">
-          Prefer to call? Mahinda: <a href="tel:+94740646300">074 0646300</a> &middot; Jagath: <a href="tel:+94712399331">071 2399331</a>
-        </p>
-      </div>
+      <!-- Inline Notice (Shown only if guest taps Confirm before selecting, or number not configured yet) -->
+      <p class="rsvp-feedback" id="rsvp-feedback" role="status" aria-live="polite"></p>
+
+      <!-- C. Single Direct Confirmation Button → WhatsApp -->
+      <a
+        id="confirm-rsvp-btn"
+        href="#"
+        target="_blank"
+        rel="noopener"
+        class="btn-confirm-rsvp is-pending"
+        aria-disabled="true"
+      >
+        Confirm RSVP
+      </a>
+
+      <p class="rsvp-alt-note">
+        Prefer to call? Mahinda: <a href="tel:+94740646300">074 0646300</a> &middot; Jagath: <a href="tel:+94712399331">071 2399331</a>
+      </p>
     </div>
   </div>
 
   <script>
     // =====================================================
+    // WHATSAPP RSVP DESTINATION (REQUIRED BEFORE PUBLISHING)
+    // Enter the new WhatsApp number below using digits only
+    // (country code + number without + or leading 0, e.g., "947XXXXXXXX")
+    // =====================================================
+    const RSVP_WHATSAPP_NUMBER = "94778510629";
+
+    // =====================================================
     // EDIT HERE: YOUR 60 GUESTS LIST (Paste your full list)
-    // Existing entries that contain extra fields are still supported cleanly.
+    // Any legacy extra properties inside entries are safely ignored.
     // =====================================================
     const guestList = {
       "01": { name: "Mr. & Mrs. Pereira" },
@@ -1405,7 +1435,6 @@
       "03": { name: "Mr. Silva & Family" }
     };
 
-    const rsvpWhatsappNumber = "94740646300";
     const YT_VIDEO_ID = "IJX4-v7gCQ4"; // A Thousand Years — Piano Instrumental
 
     const params = new URLSearchParams(window.location.search);
@@ -1419,7 +1448,6 @@
 
     // =====================================================
     // REALISTIC, SOFT TRANSLUCENT PEARL-GLASS BUBBLES
-    // (Clearly visible, zero cartoon outlines, smooth mobile performance)
     // =====================================================
     const canvas = document.getElementById("floating-lights");
     const ctx = canvas.getContext("2d");
@@ -1436,13 +1464,12 @@
       particles = [];
 
       const tints = [
-        [146, 100, 192], // soft amethyst lavender
-        [176, 128, 212], // muted lilac
-        [204, 158, 206], // warm rose-lilac
-        [242, 232, 250]  // soft pearl white
+        [146, 100, 192],
+        [176, 128, 212],
+        [204, 158, 206],
+        [242, 232, 250]
       ];
 
-      // Layer 1: Large dreamy bokeh orbs (background depth)
       for (let i = 0; i < bokehCount; i++) {
         particles.push({
           type: "bokeh",
@@ -1461,7 +1488,6 @@
         });
       }
 
-      // Layer 2: Soft translucent frosted-glass bubbles (no hard stroke, soft sheen)
       for (let i = 0; i < glassCount; i++) {
         const r = isMobile ? Math.random() * 14 + 10 : Math.random() * 20 + 13;
         particles.push({
@@ -1481,7 +1507,6 @@
         });
       }
 
-      // Layer 3: Delicate floating pearl light motes
       for (let i = 0; i < moteCount; i++) {
         particles.push({
           type: "mote",
@@ -1504,7 +1529,6 @@
     function resizeCanvas(force = false) {
       const nextW = window.innerWidth;
       const nextH = window.innerHeight;
-      // Avoid resetting bubbles on small mobile URL-bar height changes during scroll
       if (!force && Math.abs(nextW - width) < 20 && Math.abs(nextH - height) < 120) return;
 
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1520,7 +1544,6 @@
     function drawGlassBubble(p, alpha) {
       const [cr, cg, cb] = p.tint;
 
-      // 1. Soft thin-film radial body (translucent center, gently tinted outer halo)
       const bodyGrad = ctx.createRadialGradient(
         p.x - p.r * 0.18, p.y - p.r * 0.22, p.r * 0.08,
         p.x, p.y, p.r
@@ -1536,7 +1559,6 @@
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Soft diffused upper-left reflection sheen (organic ellipse, NOT a cartoon circle dot)
       ctx.save();
       ctx.translate(p.x - p.r * 0.34, p.y - p.r * 0.34);
       ctx.rotate(-Math.PI / 4);
@@ -1551,7 +1573,6 @@
       ctx.fill();
       ctx.restore();
 
-      // 3. Subtle warm pearl bounce glow along bottom-right edge
       const bounceGrad = ctx.createRadialGradient(
         p.x + p.r * 0.36, p.y + p.r * 0.36, 0,
         p.x + p.r * 0.36, p.y + p.r * 0.36, p.r * 0.42
@@ -1609,7 +1630,6 @@
 
     // =====================================================
     // YOUTUBE BACKGROUND MUSIC: A THOUSAND YEARS (PIANO)
-    // Source: https://youtu.be/IJX4-v7gCQ4
     // =====================================================
     const musicToggle = document.getElementById("music-toggle");
     const musicLabel = document.getElementById("music-label");
@@ -1693,7 +1713,6 @@
             }
           },
           onError: () => {
-            // If uploader disables embedding or network blocks YouTube, fall back cleanly
             ytFailed = true;
             isMusicPlaying = false;
             tryFallbackAudio(true);
@@ -1702,7 +1721,6 @@
       });
     };
 
-    // Load official YouTube IFrame Player API
     (function loadYouTubeApi() {
       const tag = document.createElement("script");
       tag.src = "https://www.youtube.com/iframe_api";
@@ -1785,13 +1803,11 @@
       }
     });
 
-    // Unlock audio smoothly on first guest tap/click anywhere (excluding mute button)
     document.addEventListener("click", (e) => {
       if (e.target.closest("#music-toggle")) return;
       if (!userManuallyMuted && !isMusicPlaying && !wantMusic) startMusic();
     }, { once: true });
 
-    // Pause cleanly when guest switches to WhatsApp or locks phone; resume on return
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         if (isMusicPlaying) {
@@ -1839,70 +1855,93 @@
     });
 
     // =====================================================
-    // RSVP MODAL: ATTEND/DECLINE + GUEST COUNT STEPPER + WHATSAPP
+    // COMBINED RSVP LOGIC: ACCEPT/DECLINE + GUEST COUNT + WHATSAPP
     // =====================================================
     const rsvpBackdrop = document.getElementById("rsvp-backdrop");
     const openRsvpBtn = document.getElementById("open-rsvp-btn");
     const closeRsvpBtn = document.getElementById("close-rsvp-btn");
-    const btnConfirmYes = document.getElementById("btn-confirm-yes");
-    const btnConfirmNo = document.getElementById("btn-confirm-no");
-    const guestCounterPanel = document.getElementById("guest-counter-panel");
+    const rsvpChoices = document.getElementById("rsvp-choices");
+    const btnAccept = document.getElementById("btn-accept");
+    const btnDecline = document.getElementById("btn-decline");
+    const guestCounterWrap = document.getElementById("guest-counter-wrap");
     const btnCountMinus = document.getElementById("btn-count-minus");
     const btnCountPlus = document.getElementById("btn-count-plus");
     const guestCountValue = document.getElementById("guest-count-value");
-    const rsvpNextPanel = document.getElementById("rsvp-next-panel");
-    const rsvpStatusNote = document.getElementById("rsvp-status-note");
-    const whatsappRsvpLink = document.getElementById("whatsapp-rsvp-link");
+    const rsvpFeedback = document.getElementById("rsvp-feedback");
+    const confirmRsvpBtn = document.getElementById("confirm-rsvp-btn");
 
     const MIN_ATTENDING = 1;
     const MAX_ATTENDING = 20;
-    let attendingChoice = null; // true | false | null
+    const cleanWhatsappNumber = String(RSVP_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+
+    let attendingChoice = null; // null | "accept" | "decline"
     let attendingCount = 1;
 
-    function updateWhatsappMessage() {
-      if (attendingChoice === true) {
-        rsvpStatusNote.textContent = "Please review your guest count, then tap below to confirm via WhatsApp.";
-        const message =
-          `Dear D & D,\n\n` +
-          `Thank you for your lovely wedding invitation! 💜\n` +
-          `I am happy to confirm that we will be attending your special day.\n\n` +
+    function buildWhatsappMessage() {
+      if (attendingChoice === "accept") {
+        return (
+          `Dear Dilukshi & Dhanuka,\n\n` +
+          `Thank you for your beautiful wedding invitation! 💜\n` +
+          `We are delighted to joyfully accept your invitation and look forward to celebrating your special day.\n\n` +
           `Guest Name: ${guest.name}\n` +
-          `Attendance: Confirmed ✅\n` +
+          `RSVP Status: Joyfully Accepted 💜\n` +
           `Number of Guests Attending: ${attendingCount}\n\n` +
-          `We look forward to celebrating this beautiful occasion with you! 💍✨`;
-        whatsappRsvpLink.href = `https://wa.me/${rsvpWhatsappNumber}?text=${encodeURIComponent(message)}`;
-        whatsappRsvpLink.textContent = "Confirm & Send via WhatsApp";
-      } else if (attendingChoice === false) {
-        rsvpStatusNote.textContent = "We will miss you! Tap below to send your response via WhatsApp.";
-        const message =
-          `Dear D & D,\n\n` +
-          `Thank you for your lovely wedding invitation! 💜\n` +
-          `Unfortunately, we are unable to attend your special day.\n\n` +
+          `With love and best wishes! 💍`
+        );
+      }
+
+      if (attendingChoice === "decline") {
+        return (
+          `Dear Dilukshi & Dhanuka,\n\n` +
+          `Thank you so much for inviting us to your special day.\n` +
+          `Unfortunately, we regretfully decline your kind invitation, but we send our heartfelt wishes for a beautiful wedding and a wonderful life together. 💜\n\n` +
           `Guest Name: ${guest.name}\n` +
-          `Attendance: Unable to Attend\n\n` +
-          `Sending our warmest wishes and blessings to you both! 💍✨`;
-        whatsappRsvpLink.href = `https://wa.me/${rsvpWhatsappNumber}?text=${encodeURIComponent(message)}`;
-        whatsappRsvpLink.textContent = "Send Response via WhatsApp";
+          `RSVP Status: Regretfully Declined\n\n` +
+          `Wishing you both a lifetime of happiness! 💍`
+        );
+      }
+
+      return "";
+    }
+
+    function syncRsvpUI() {
+      const isAccept = attendingChoice === "accept";
+      const isDecline = attendingChoice === "decline";
+      const hasChoice = isAccept || isDecline;
+
+      btnAccept.classList.toggle("is-selected", isAccept);
+      btnAccept.setAttribute("aria-pressed", String(isAccept));
+
+      btnDecline.classList.toggle("is-selected", isDecline);
+      btnDecline.setAttribute("aria-pressed", String(isDecline));
+
+      guestCounterWrap.classList.toggle("is-visible", isAccept);
+      guestCounterWrap.setAttribute("aria-hidden", String(!isAccept));
+
+      guestCountValue.textContent = String(attendingCount);
+      btnCountMinus.disabled = !isAccept || attendingCount <= MIN_ATTENDING;
+      btnCountPlus.disabled = !isAccept || attendingCount >= MAX_ATTENDING;
+
+      confirmRsvpBtn.classList.toggle("is-pending", !hasChoice);
+      confirmRsvpBtn.setAttribute("aria-disabled", String(!hasChoice));
+
+      if (hasChoice && cleanWhatsappNumber) {
+        const msg = buildWhatsappMessage();
+        confirmRsvpBtn.href = `https://wa.me/${cleanWhatsappNumber}?text=${encodeURIComponent(msg)}`;
+      } else {
+        confirmRsvpBtn.href = "#";
       }
     }
 
-    function updateCounterUI() {
-      guestCountValue.textContent = String(attendingCount);
-      btnCountMinus.disabled = attendingCount <= MIN_ATTENDING;
-      btnCountPlus.disabled = attendingCount >= MAX_ATTENDING;
-      updateWhatsappMessage();
-    }
-
-    function selectRsvpChoice(isAttending) {
-      attendingChoice = isAttending;
-      btnConfirmYes.classList.toggle("is-selected", isAttending);
-      btnConfirmNo.classList.toggle("is-selected", !isAttending);
-      guestCounterPanel.classList.toggle("is-visible", isAttending);
-      rsvpNextPanel.classList.add("is-visible");
-      updateCounterUI();
+    function selectAttendance(choice) {
+      attendingChoice = choice;
+      rsvpFeedback.textContent = "";
+      rsvpChoices.classList.remove("is-nudge");
+      syncRsvpUI();
     }
 
     function openRsvpModal() {
+      rsvpFeedback.textContent = "";
       rsvpBackdrop.classList.add("is-open");
       rsvpBackdrop.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -1916,24 +1955,48 @@
       openRsvpBtn.focus();
     }
 
-    openRsvpBtn.addEventListener("click", openRsvpModal);
-    closeRsvpBtn.addEventListener("click", closeRsvpModal);
-    btnConfirmYes.addEventListener("click", () => selectRsvpChoice(true));
-    btnConfirmNo.addEventListener("click", () => selectRsvpChoice(false));
+    btnAccept.addEventListener("click", () => selectAttendance("accept"));
+    btnDecline.addEventListener("click", () => selectAttendance("decline"));
 
     btnCountMinus.addEventListener("click", () => {
-      if (attendingCount > MIN_ATTENDING) {
+      if (attendingChoice === "accept" && attendingCount > MIN_ATTENDING) {
         attendingCount--;
-        updateCounterUI();
+        syncRsvpUI();
       }
     });
 
     btnCountPlus.addEventListener("click", () => {
-      if (attendingCount < MAX_ATTENDING) {
+      if (attendingChoice === "accept" && attendingCount < MAX_ATTENDING) {
         attendingCount++;
-        updateCounterUI();
+        syncRsvpUI();
       }
     });
+
+    confirmRsvpBtn.addEventListener("click", (e) => {
+      if (!attendingChoice) {
+        e.preventDefault();
+        rsvpFeedback.textContent = "Please choose Joyfully Accept or Regretfully Decline above.";
+        rsvpChoices.classList.remove("is-nudge");
+        void rsvpChoices.offsetWidth;
+        rsvpChoices.classList.add("is-nudge");
+        return;
+      }
+
+      if (!cleanWhatsappNumber) {
+        e.preventDefault();
+        rsvpFeedback.textContent = "WhatsApp RSVP number is not configured yet. Please call Mahinda or Jagath below.";
+        console.warn("RSVP_WHATSAPP_NUMBER is empty. Add the new WhatsApp number in digits only (e.g., 947XXXXXXXX).");
+        return;
+      }
+
+      // Ensure href always reflects the very latest selection and guest count right before navigation
+      const msg = buildWhatsappMessage();
+      confirmRsvpBtn.href = `https://wa.me/${cleanWhatsappNumber}?text=${encodeURIComponent(msg)}`;
+      rsvpFeedback.textContent = "";
+    });
+
+    openRsvpBtn.addEventListener("click", openRsvpModal);
+    closeRsvpBtn.addEventListener("click", closeRsvpModal);
 
     rsvpBackdrop.addEventListener("click", (e) => {
       if (e.target === rsvpBackdrop) closeRsvpModal();
@@ -1945,7 +2008,7 @@
       }
     });
 
-    updateCounterUI();
+    syncRsvpUI();
   </script>
 
 </body>
