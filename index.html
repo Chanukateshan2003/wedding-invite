@@ -718,6 +718,7 @@
       text-decoration: none;
       border-bottom: 1px solid rgba(122, 88, 153, 0.45);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     @media (min-width: 640px) {
@@ -895,16 +896,7 @@
       font-size: 0.78rem;
       line-height: 1.6;
       color: var(--ink-soft);
-      margin-bottom: 6px;
-    }
-
-    .rsvp-question {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      color: var(--plum-main);
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
 
     /* A. Attendance Options */
@@ -1346,7 +1338,7 @@
         </div>
 
         <div class="rsvp-footer">
-          RSVP: MAHINDA &ndash; <a href="tel:+94740646300">074 0646300</a> &nbsp;/&nbsp; JAGATH &ndash; <a href="tel:+94712399331">071 2399331</a>
+          RSVP: DILUKSHI &ndash; <a href="tel:+94769739261">076 973 9261</a> &nbsp;/&nbsp; DHANUKA &ndash; <a href="tel:+94778510629">077 851 0629</a>
         </div>
       </div>
     </article>
@@ -1369,7 +1361,6 @@
       <h2 class="rsvp-modal-title" id="rsvp-modal-title">Kindly RSVP</h2>
       <p class="rsvp-guest-label" id="rsvp-guest-name">Dear Guest</p>
       <p class="rsvp-prompt">We would be delighted to celebrate our special day with you.</p>
-      <p class="rsvp-question">Will you be joining us?</p>
 
       <!-- A. Attendance Selection -->
       <div class="rsvp-choices" id="rsvp-choices">
@@ -1412,7 +1403,7 @@
       </a>
 
       <p class="rsvp-alt-note">
-        Prefer to call? Mahinda: <a href="tel:+94740646300">074 0646300</a> &middot; Jagath: <a href="tel:+94712399331">071 2399331</a>
+        Prefer to call? Dilukshi: <a href="tel:+94769739261">076 973 9261</a> &middot; Dhanuka: <a href="tel:+94778510629">077 851 0629</a>
       </p>
     </div>
   </div>
@@ -1423,23 +1414,126 @@
     // Enter the new WhatsApp number below using digits only
     // (country code + number without + or leading 0, e.g., "947XXXXXXXX")
     // =====================================================
-    const RSVP_WHATSAPP_NUMBER = "94778510629";
+    const RSVP_WHATSAPP_NUMBER = "";
 
     // =====================================================
-    // EDIT HERE: YOUR 60 GUESTS LIST (Paste your full list)
+    // FINALIZED GUEST LIST: 93 invitations (IDs 1-93)
     // Any legacy extra properties inside entries are safely ignored.
     // =====================================================
     const guestList = {
-      "01": { name: "Mr. & Mrs. Pereira" },
-      "02": { name: "Mr. Silva" },
-      "03": { name: "Mr. Silva & Family" }
+      "1": { name: "Mr. & Mrs. Ayesh Madushanka" },
+      "2": { name: "Miss. Hashini Herath" },
+      "3": { name: "Mr. Rohan Dananjaya" },
+      "4": { name: "Mr. Brendan Bains" },
+      "5": { name: "Mr. Lakshitha Fonseka" },
+      "6": { name: "Mr. Veel ochana Jayamal" },
+      "7": { name: "Mr. Sandun Marius Perera" },
+      "8": { name: "Mr. Shamal Gayan Rosa" },
+      "9": { name: "Mr. Piushan Senivirathna" },
+      "10": { name: "Mr. & Mrs. Malaka Rodrigo" },
+      "11": { name: "Mr.Vimuth Nirmana" },
+      "12": { name: "Mr. Chamika Silva" },
+      "13": { name: "Mr. & Mrs. Nadun Jayamaha" },
+      "14": { name: "Mr. Ranju De Silva" },
+      "15": { name: "Mr. Shehan Sithija" },
+      "16": { name: "Mr. Shamith Bethmire" },
+      "17": { name: "Mr. Pasindu Ranasinghe" },
+      "18": { name: "Mr. Isuru Payo" },
+      "19": { name: "Miss. Sithumini Nisansala" },
+      "20": { name: "Mrs. Sudarshi Senadipathi" },
+      "21": { name: "Mr. & Mrs. Ashan De Silva" },
+      "22": { name: "Mr. Suresh Champika" },
+      "23": { name: "Mr. Asith Deshan" },
+      "24": { name: "Mr. Nimesh" },
+      "25": { name: "Mr. Sujith Asiri" },
+      "26": { name: "Mr. Pasindu Sachinthana" },
+      "27": { name: "Mr. Rusiru Takshila" },
+      "28": { name: "Mr. Pubudu Ishara" },
+      "29": { name: "Mr. Dasun Ranasinghe" },
+      "30": { name: "Mr. Hirushan Ekanayake" },
+      "31": { name: "Mr. Kavinda Lokugamhewa" },
+      "32": { name: "Miss. Nisali Wickramasinghe" },
+      "33": { name: "Mr. & Mrs. Lahiru Perera" },
+      "34": { name: "Miss. Nethini Wikramarathne" },
+      "35": { name: "Miss. Anuji De Silva" },
+      "36": { name: "Miss. Hashini Dedunu" },
+      "37": { name: "Mr. Nisal Gayashan" },
+      "38": { name: "Mr. Vindaka Weerasinghe" },
+      "39": { name: "Mr. Rayan Wisidagama" },
+      "40": { name: "Miss. Michela Maritha" },
+      "41": { name: "Miss. Hiruni Devidpulle" },
+      "42": { name: "Mr. Chamika Amarasekara" },
+      "43": { name: "Mr. & Mrs. Nalin De Silva" },
+      "44": { name: "Mrs. Sithumini Raveesha" },
+      "45": { name: "Mrs. Samindhi Unamboowe" },
+      "46": { name: "Miss. Dileka Kalansooriya" },
+      "47": { name: "Miss. Muthuni Geekiyanage" },
+      "48": { name: "Mr. Thushara Nanayakkara" },
+      "49": { name: "Mr. Sriyan De Silva" },
+      "50": { name: "Mr. Chandana Karunarathne" },
+      "51": { name: "Mr. Kalindu Gorokgodage" },
+      "52": { name: "Mr. Shalila Kumarasinghe" },
+      "53": { name: "Mr. Dinal Siriwardena" },
+      "54": { name: "Mr. Ashan Goonesinha" },
+      "55": { name: "Mr. Prabath Dayarathne" },
+      "56": { name: "Mr. Nuwan Perera" },
+      "57": { name: "Mr. Lahiru Prabath" },
+      "58": { name: "Mr. Mohomad Rikas" },
+      "59": { name: "Mr. Gagana Wijesooriya" },
+      "60": { name: "Mr. Chamika Sadakalum" },
+      "61": { name: "Mr. Chandimal Bandara" },
+      "62": { name: "Mr. Vimukthi Deshapriya" },
+      "63": { name: "Mr. Chandimal Bandara" },
+      "64": { name: "Mr. Ashitha Lakshan" },
+      "65": { name: "Mr. & Mrs. Siripala Gunawardhana" },
+      "66": { name: "Mr. & Mrs. Dammika Gunawardhana" },
+      "67": { name: "Mr. & Mrs. Hafvsdalen" },
+      "68": { name: "Mr. & Mrs. Astron" },
+      "69": { name: "Mr. & Mrs. Munasinghe" },
+      "70": { name: "Mr. Kusal Rodrigo" },
+      "71": { name: "Mr. Jayamal Siriwardena" },
+      "72": { name: "Mr. Indunil Bombuwala" },
+      "73": { name: "Mr. Edward Legrand" },
+      "74": { name: "Mr. Chandana Jayasuriya" },
+      "75": { name: "Mr. Priyaneth Jayalal" },
+      "76": { name: "Mr. & Mrs. Isuru Fonseka" },
+      "77": { name: "Miss Sachira Samarasinghe" },
+      "78": { name: "Miss. Michelle Perera" },
+      "79": { name: "Mr. & Mrs. Harshana" },
+      "80": { name: "Miss Samindri Piyawansa" },
+      "81": { name: "Mr. & Mrs. Hoshan Wijethunga" },
+      "82": { name: "Mr. & Mrs. Givantha Samarasinghe" },
+      "83": { name: "Miss. Janani Neththasinghe" },
+      "84": { name: "Mrs. Nilanthi Fernando" },
+      "85": { name: "Mrs. Carmen Jayamaha" },
+      "86": { name: "Mrs. Ruchika Gunthilaka" },
+      "87": { name: "Mrs. Sherin Madhushika" },
+      "88": { name: "Mrs. Thilini Fernando" },
+      "89": { name: "Miss. Nadeesha Perera" },
+      "90": { name: "Miss.Natasha Fernando" },
+      "91": { name: "Miss.Chamodi Silva" },
+      "92": { name: "Mr. & Mrs. Harshana Wimalarathne" },
+      "93": { name: "Mr. Hasitha Madushan" }
     };
 
     const YT_VIDEO_ID = "IJX4-v7gCQ4"; // A Thousand Years — Piano Instrumental
 
     const params = new URLSearchParams(window.location.search);
-    const guestId = params.get("id");
-    const guest = (guestId && guestList[guestId]) ? guestList[guestId] : { name: "Dear Guest" };
+    const rawGuestId = (params.get("id") || "").trim();
+
+    // Accepts ?id=7 as well as ?id=07 (leading zeros are ignored).
+    function findGuest(id) {
+      if (!id) return null;
+      const has = (k) => Object.prototype.hasOwnProperty.call(guestList, k);
+      if (has(id)) return guestList[id];
+      if (/^\d+$/.test(id)) {
+        const normalised = String(parseInt(id, 10));
+        if (has(normalised)) return guestList[normalised];
+      }
+      return null;
+    }
+
+    const guest = findGuest(rawGuestId) || { name: "Dear Guest" };
 
     document.getElementById("card-guest-name").textContent = guest.name;
     document.getElementById("rsvp-guest-name").textContent = guest.name;
@@ -1470,6 +1564,12 @@
         [242, 232, 250]
       ];
 
+      // Gentle sideways drift in either direction, never close to zero
+      function drift(scale) {
+        const dir = Math.random() < 0.5 ? -1 : 1;
+        return dir * (Math.random() * 0.22 + 0.06) * scale;
+      }
+
       for (let i = 0; i < bokehCount; i++) {
         particles.push({
           type: "bokeh",
@@ -1477,32 +1577,36 @@
           x: Math.random() * width,
           y: Math.random() * height,
           r: isMobile ? Math.random() * 26 + 24 : Math.random() * 38 + 34,
-          vy: -(Math.random() * 0.18 + 0.08),
-          swayAmp: Math.random() * 20 + 8,
-          swayFreq: Math.random() * 0.005 + 0.0025,
+          vy: -(Math.random() * 0.24 + 0.20),
+          vx: drift(0.9),
+          swayAmp: Math.random() * 22 + 10,
+          swayFreq: Math.random() * 0.006 + 0.003,
           swayPhase: Math.random() * Math.PI * 2,
           alphaPhase: Math.random() * Math.PI * 2,
           alphaFreq: Math.random() * 0.008 + 0.004,
-          alpha: Math.random() * 0.12 + 0.16,
+          alpha: Math.random() * 0.13 + 0.22,
           tint: tints[i % 3]
         });
       }
 
       for (let i = 0; i < glassCount; i++) {
         const r = isMobile ? Math.random() * 14 + 10 : Math.random() * 20 + 13;
+        // Smaller bubbles rise a little quicker; every bubble has a speed floor
+        const speed = (Math.random() * 0.6 + 0.38) * Math.sqrt(18 / Math.max(r, 12));
         particles.push({
           type: "glass",
           baseX: Math.random() * width,
           x: Math.random() * width,
           y: Math.random() * height,
           r,
-          vy: -(Math.random() * 0.34 + 0.15) * (18 / Math.max(r, 12)),
-          swayAmp: Math.random() * 22 + 9,
-          swayFreq: Math.random() * 0.007 + 0.003,
+          vy: -Math.max(0.3, speed),
+          vx: drift(1),
+          swayAmp: Math.random() * 24 + 10,
+          swayFreq: Math.random() * 0.008 + 0.004,
           swayPhase: Math.random() * Math.PI * 2,
           alphaPhase: Math.random() * Math.PI * 2,
           alphaFreq: Math.random() * 0.011 + 0.005,
-          alpha: Math.random() * 0.18 + 0.28,
+          alpha: Math.random() * 0.2 + 0.4,
           tint: tints[i % tints.length]
         });
       }
@@ -1514,13 +1618,14 @@
           x: Math.random() * width,
           y: Math.random() * height,
           r: Math.random() * 4.5 + 3,
-          vy: -(Math.random() * 0.42 + 0.20),
-          swayAmp: Math.random() * 14 + 5,
-          swayFreq: Math.random() * 0.01 + 0.004,
+          vy: -(Math.random() * 0.5 + 0.34),
+          vx: drift(1.1),
+          swayAmp: Math.random() * 14 + 6,
+          swayFreq: Math.random() * 0.01 + 0.005,
           swayPhase: Math.random() * Math.PI * 2,
           alphaPhase: Math.random() * Math.PI * 2,
           alphaFreq: Math.random() * 0.018 + 0.008,
-          alpha: Math.random() * 0.25 + 0.45,
+          alpha: Math.random() * 0.25 + 0.52,
           tint: i % 2 === 0 ? [255, 252, 255] : [166, 122, 206]
         });
       }
@@ -1585,15 +1690,22 @@
       ctx.fill();
     }
 
-    function drawParticles(advance = true) {
+    let lastFrameTime = 0;
+
+    // dt = 1 at 60fps; keeps the speed the same on 90/120Hz screens
+    function drawParticles(advance = true, dt = 1) {
       ctx.clearRect(0, 0, width, height);
 
       for (const p of particles) {
         if (advance) {
-          p.y += p.vy;
-          p.swayPhase += p.swayFreq;
-          p.alphaPhase += p.alphaFreq;
+          p.y += p.vy * dt;
+          p.baseX += p.vx * dt;
+          p.swayPhase += p.swayFreq * dt;
+          p.alphaPhase += p.alphaFreq * dt;
           p.x = p.baseX + Math.sin(p.swayPhase) * p.swayAmp;
+
+          if (p.baseX < -60) p.baseX = width + 60;
+          else if (p.baseX > width + 60) p.baseX = -60;
 
           if (p.y < -p.r - 24) {
             p.y = height + p.r + 22;
@@ -1602,7 +1714,7 @@
         }
 
         const edgeFadeY = Math.min(1, Math.max(0, (p.y + p.r) / 90), Math.max(0, (height - p.y + p.r) / 90));
-        const breathe = 0.72 + 0.28 * Math.sin(p.alphaPhase);
+        const breathe = 0.78 + 0.22 * Math.sin(p.alphaPhase);
         const alpha = p.alpha * breathe * edgeFadeY;
         if (alpha <= 0.01) continue;
 
@@ -1620,13 +1732,18 @@
           ctx.fill();
         }
       }
+    }
 
-      if (advance) requestAnimationFrame(() => drawParticles(true));
+    function animationFrame(ts) {
+      const dt = lastFrameTime ? Math.min(2.5, (ts - lastFrameTime) / 16.667) : 1;
+      lastFrameTime = ts;
+      drawParticles(true, dt);
+      requestAnimationFrame(animationFrame);
     }
 
     window.addEventListener("resize", () => resizeCanvas(false));
     resizeCanvas(true);
-    if (!prefersReducedMotion) requestAnimationFrame(() => drawParticles(true));
+    if (!prefersReducedMotion) requestAnimationFrame(animationFrame);
 
     // =====================================================
     // YOUTUBE BACKGROUND MUSIC: A THOUSAND YEARS (PIANO)
@@ -1640,8 +1757,38 @@
     let ytFailed = false;
     let useFallbackMp3 = false;
     let isMusicPlaying = false;
-    let wantMusic = false;
+    let wantMusic = true;          // we try to start music as soon as the page opens
     let userManuallyMuted = false;
+    let blockedCheckTimer = null;
+
+    // If the browser blocks autoplay, the first tap / click / key press anywhere starts the music.
+    const GESTURE_EVENTS = ["pointerup", "touchend", "click", "keydown"];
+
+    function onFirstGesture(e) {
+      if (e.target && e.target.closest && e.target.closest("#music-toggle")) return;
+      if (userManuallyMuted) { removeGestureListeners(); return; }
+      if (!isMusicPlaying) startMusic();
+    }
+
+    function addGestureListeners() {
+      GESTURE_EVENTS.forEach((evt) =>
+        document.addEventListener(evt, onFirstGesture, { capture: true, passive: true })
+      );
+    }
+
+    function removeGestureListeners() {
+      GESTURE_EVENTS.forEach((evt) =>
+        document.removeEventListener(evt, onFirstGesture, { capture: true })
+      );
+    }
+
+    // If playback has not begun shortly after we asked, quietly go back to the idle "Music" state
+    function scheduleBlockedCheck(ms) {
+      clearTimeout(blockedCheckTimer);
+      blockedCheckTimer = setTimeout(() => {
+        if (!isMusicPlaying) updateMusicUI("paused");
+      }, ms || 2500);
+    }
 
     function updateMusicUI(state) {
       musicToggle.classList.toggle("is-playing", state === "playing");
@@ -1649,6 +1796,8 @@
       musicToggle.setAttribute("aria-pressed", String(state === "playing"));
 
       if (state === "playing") {
+        clearTimeout(blockedCheckTimer);
+        removeGestureListeners();
         musicLabel.textContent = "Playing";
         musicToggle.setAttribute("aria-label", "Pause background music");
       } else if (state === "loading") {
@@ -1665,7 +1814,7 @@
 
     window.onYouTubeIframeAPIReady = function () {
       const playerVars = {
-        autoplay: 0,
+        autoplay: 1,
         controls: 0,
         disablekb: 1,
         fs: 0,
@@ -1696,7 +1845,7 @@
               isMusicPlaying = true;
               updateMusicUI("playing");
             } else if (event.data === YT.PlayerState.BUFFERING) {
-              if (!userManuallyMuted) updateMusicUI("loading");
+              if (!userManuallyMuted && !isMusicPlaying) updateMusicUI("loading");
             } else if (event.data === YT.PlayerState.PAUSED) {
               isMusicPlaying = false;
               updateMusicUI("paused");
@@ -1725,7 +1874,10 @@
       const tag = document.createElement("script");
       tag.src = "https://www.youtube.com/iframe_api";
       tag.async = true;
-      tag.onerror = () => { ytFailed = true; };
+      tag.onerror = () => {
+        ytFailed = true;
+        if (wantMusic && !userManuallyMuted) tryFallbackAudio(true);
+      };
       document.head.appendChild(tag);
     })();
 
@@ -1740,6 +1892,7 @@
             updateMusicUI("playing");
           })
           .catch(() => {
+            // Usually just autoplay blocked: wait quietly for the first interaction
             if (!silentIfMissing) updateMusicUI("unavailable");
             else updateMusicUI("paused");
           });
@@ -1769,16 +1922,17 @@
           ytPlayer.setVolume(48);
           ytPlayer.playVideo();
           updateMusicUI("loading");
+          scheduleBlockedCheck(2500);
         } catch (e) {
           updateMusicUI("paused");
         }
-      } else {
-        updateMusicUI("loading");
       }
+      // If the player is not ready yet, onReady will call startMusic() for us.
     }
 
     function pauseMusic() {
       wantMusic = false;
+      clearTimeout(blockedCheckTimer);
       if (useFallbackMp3) {
         fallbackAudio.pause();
         isMusicPlaying = false;
@@ -1794,7 +1948,7 @@
 
     musicToggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (isMusicPlaying || wantMusic) {
+      if (isMusicPlaying) {
         userManuallyMuted = true;
         pauseMusic();
       } else {
@@ -1802,11 +1956,6 @@
         startMusic();
       }
     });
-
-    document.addEventListener("click", (e) => {
-      if (e.target.closest("#music-toggle")) return;
-      if (!userManuallyMuted && !isMusicPlaying && !wantMusic) startMusic();
-    }, { once: true });
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
@@ -1818,6 +1967,9 @@
         startMusic();
       }
     });
+
+    // Gesture fallback is armed immediately; it removes itself once music is actually playing.
+    addGestureListeners();
 
     // =====================================================
     // INTERACTIVE ENVELOPE OPENING SEQUENCE
@@ -1880,8 +2032,6 @@
     function buildWhatsappMessage() {
       if (attendingChoice === "accept") {
         return (
-          `Dear Dilukshi & Dhanuka,\n\n` +
-          `Thank you for your beautiful wedding invitation! 💜\n` +
           `We are delighted to joyfully accept your invitation and look forward to celebrating your special day.\n\n` +
           `Guest Name: ${guest.name}\n` +
           `RSVP Status: Joyfully Accepted 💜\n` +
@@ -1892,12 +2042,10 @@
 
       if (attendingChoice === "decline") {
         return (
-          `Dear Dilukshi & Dhanuka,\n\n` +
-          `Thank you so much for inviting us to your special day.\n` +
-          `Unfortunately, we regretfully decline your kind invitation, but we send our heartfelt wishes for a beautiful wedding and a wonderful life together. 💜\n\n` +
+          `Thank you for your lovely invitation. Unfortunately, we are unable to attend, but we send our heartfelt wishes for your special day.\n\n` +
           `Guest Name: ${guest.name}\n` +
-          `RSVP Status: Regretfully Declined\n\n` +
-          `Wishing you both a lifetime of happiness! 💍`
+          `RSVP Status: Regretfully Declined 💜\n\n` +
+          `With love and best wishes! 💍`
         );
       }
 
@@ -1984,7 +2132,7 @@
 
       if (!cleanWhatsappNumber) {
         e.preventDefault();
-        rsvpFeedback.textContent = "WhatsApp RSVP number is not configured yet. Please call Mahinda or Jagath below.";
+        rsvpFeedback.textContent = "WhatsApp RSVP number is not configured yet. Please call Dilukshi or Dhanuka below.";
         console.warn("RSVP_WHATSAPP_NUMBER is empty. Add the new WhatsApp number in digits only (e.g., 947XXXXXXXX).");
         return;
       }
