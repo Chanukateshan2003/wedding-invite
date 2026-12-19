@@ -446,7 +446,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 54px 24px 24px 24px;
+      padding: 54px 18px 24px 18px;
       border-radius: 14px;
       border: 1px solid var(--lavender-border);
       backdrop-filter: blur(8px);
@@ -701,16 +701,19 @@
       background-color: #e5d8f2;
     }
 
+    /* Single-Line RSVP Footer Across Mobile & Desktop */
     .rsvp-footer {
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid rgba(138, 100, 178, 0.18);
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.56rem, 1.8vw, 0.66rem);
+      font-size: clamp(0.47rem, 2.38vw, 0.64rem);
       font-weight: 500;
-      letter-spacing: 1px;
+      letter-spacing: clamp(0.1px, 0.14vw, 0.45px);
       text-transform: uppercase;
       color: var(--ink-soft);
+      white-space: nowrap;
+      text-align: center;
     }
 
     .rsvp-footer a {
@@ -719,6 +722,12 @@
       border-bottom: 1px solid rgba(122, 88, 153, 0.45);
       font-weight: 600;
       white-space: nowrap;
+    }
+
+    .rsvp-sep {
+      display: inline-block;
+      margin: 0 clamp(2px, 0.8vw, 5px);
+      opacity: 0.7;
     }
 
     @media (min-width: 640px) {
@@ -764,6 +773,12 @@
       .rsvp-footer {
         margin-top: 18px;
         padding-top: 14px;
+        font-size: 0.66rem;
+        letter-spacing: 1px;
+      }
+
+      .rsvp-sep {
+        margin: 0 6px;
       }
     }
 
@@ -790,7 +805,7 @@
 
     @media (max-height: 670px) and (max-width: 639px) {
       .physical-card {
-        padding: 46px 18px 18px 18px;
+        padding: 46px 16px 18px 16px;
       }
       .card-body {
         gap: 10px;
@@ -1338,7 +1353,7 @@
         </div>
 
         <div class="rsvp-footer">
-          RSVP: DILUKSHI &ndash; <a href="tel:+94769739261">076 973 9261</a> &nbsp;/&nbsp; DHANUKA &ndash; <a href="tel:+94778510629">077 851 0629</a>
+          RSVP: DILUKSHI &ndash; <a href="tel:+94769739261">076 973 9261</a><span class="rsvp-sep">/</span>DHANUKA &ndash; <a href="tel:+94778510629">077 851 0629</a>
         </div>
       </div>
     </article>
